@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>化学式れんしゅう帳</title>
+<title>化学式・電気れんしゅう帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -103,6 +103,32 @@ h2 .no{font-family:var(--chem);color:var(--accent);font-size:18px}
 .rx .cap{font-weight:700;font-size:15px}
 .rx .bal{font-size:13px;color:var(--muted)}
 
+/* electricity */
+.ecard{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.ecard h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ecard p{margin:6px 0;font-size:15px}
+.ecard .ex{font-size:14px;color:var(--muted);background:var(--paper-2);border-radius:8px;padding:8px 12px;margin-top:8px}
+.ecard .dmark{font-size:12px;color:var(--accent-ink);background:var(--accent-soft);border-radius:99px;padding:1px 8px;font-weight:700}
+.fx{font-family:var(--chem);font-weight:700;font-size:22px;color:var(--accent-ink);background:var(--accent-soft);border-radius:10px;padding:6px 12px;display:inline-block;margin:6px 6px 6px 0}
+.fx small{font-family:var(--jp);font-size:13px;font-weight:500;margin-left:6px}
+.hlm{background:linear-gradient(transparent 60%,var(--marker) 60%)}
+.symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.sym{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 6px 8px;text-align:center}
+.sym svg{display:block;margin:0 auto 4px;width:78px;height:44px}
+.sym b{font-size:14px;display:block}
+.sym span{font-size:12px;color:var(--muted)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp .ecard{margin:0}
+.cmp svg{display:block;width:100%;max-width:240px;height:auto;margin:4px auto 6px}
+@media (max-width:560px){.cmp{grid-template-columns:1fr}}
+.utbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:4px}
+.utbl th,.utbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.utbl th{white-space:nowrap;font-size:13px;color:var(--muted);font-weight:500}
+.utbl td:first-child{white-space:nowrap}
+.utbl td.u{font-family:var(--chem);font-weight:700;color:var(--accent-ink)}
+.tri{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.tri svg{flex:none;width:130px;height:auto}
+.unitopt{font-family:var(--chem)}
 /* views */
 .view{display:none}
 .view.on{display:block;animation:fade .3s ease}
@@ -113,7 +139,7 @@ body.quiz-mode h1{font-size:24px}
 /* quiz */
 .qhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:28px 0 12px;flex-wrap:wrap}
 .lvbar{display:flex;gap:5px;margin-top:6px}
-.lvbar i{width:30px;height:8px;border-radius:99px;background:var(--line);transition:background .3s}
+.lvbar i{width:24px;height:8px;border-radius:99px;background:var(--line);transition:background .3s}
 .lvbar i.on{background:var(--accent)}
 .lvname{font-size:14px;color:var(--muted)}
 .lvname b{color:var(--ink);font-size:16px}
@@ -189,7 +215,7 @@ footer{padding:40px 0 10px;color:var(--muted);font-size:12px;text-align:center}
 <main class="wrap">
   <header class="top">
     <div class="eyebrow">0時間目の理科のおともに</div>
-    <h1><span class="mk">化学式</span>れんしゅう帳</h1>
+    <h1><span class="mk">化学式</span>・<span class="mk">電気</span>れんしゅう帳</h1>
     <p class="lead">おぼえる → クイズで確かめる。まちがえた問題は、少しあとでまた出てくるよ。</p>
   </header>
 
@@ -203,6 +229,8 @@ footer{padding:40px 0 10px;color:var(--muted);font-size:12px;text-align:center}
       <a href="#elements">元素記号</a>
       <a href="#formulas">化学式</a>
       <a href="#reactions">化学反応式</a>
+      <a href="#circuit">電気回路</a>
+      <a href="#ecalc">電気の計算</a>
     </nav>
 
     <section class="block" id="rules">
@@ -243,8 +271,123 @@ footer{padding:40px 0 10px;color:var(--muted);font-size:12px;text-align:center}
       <p class="sec-lead">赤い数字は係数（セット数）。左と右で原子の数がぴったり同じになるようにつける。</p>
       <div id="rx-list"></div>
     </section>
-  </div>
+    <section class="block" id="circuit">
+      <h2><span class="no">05</span>電気回路</h2>
+      <p class="sec-lead">回路図の記号と、直列・並列のちがい。電流計・電圧計のつなぎ方もここで。</p>
+      <div class="ecard">
+        <h3>回路図の記号 <span class="dmark">★だいじ</span></h3>
+        <div class="symgrid">
+        <div class="sym"><svg viewBox="0 0 78 44" aria-hidden="true" stroke="#26252B" stroke-width="2.2" fill="none" stroke-linecap="round"><line x1="4" y1="22" x2="32" y2="22"/><line x1="32" y1="8" x2="32" y2="36"/><line x1="44" y1="15" x2="44" y2="29" stroke-width="4.5"/><line x1="44" y1="22" x2="74" y2="22"/><text x="22" y="12" font-size="11" stroke="none" fill="#0A5A4F">+</text><text x="50" y="12" font-size="11" stroke="none" fill="#0A5A4F">−</text></svg><b>電源（電池）</b><span>長い方が＋極</span></div>
+        <div class="sym"><svg viewBox="0 0 78 44" aria-hidden="true" stroke="#26252B" stroke-width="2.2" fill="none" stroke-linecap="round"><line x1="4" y1="22" x2="25" y2="22"/><circle cx="39" cy="22" r="14"/><line x1="29" y1="12" x2="49" y2="32"/><line x1="49" y1="12" x2="29" y2="32"/><line x1="53" y1="22" x2="74" y2="22"/></svg><b>電球</b><span>まるに ×</span></div>
+        <div class="sym"><svg viewBox="0 0 78 44" aria-hidden="true" stroke="#26252B" stroke-width="2.2" fill="none" stroke-linecap="round"><line x1="4" y1="22" x2="20" y2="22"/><rect x="20" y="14" width="38" height="16" rx="1"/><line x1="58" y1="22" x2="74" y2="22"/></svg><b>抵抗器</b><span>長方形</span></div>
+        <div class="sym"><svg viewBox="0 0 78 44" aria-hidden="true" stroke="#26252B" stroke-width="2.2" fill="none" stroke-linecap="round"><line x1="4" y1="28" x2="24" y2="28"/><circle cx="26" cy="28" r="2.4" fill="#26252B"/><line x1="27" y1="27" x2="52" y2="10"/><circle cx="54" cy="28" r="2.4" fill="#26252B"/><line x1="56" y1="28" x2="74" y2="28"/></svg><b>スイッチ</b><span>回路を開け閉め</span></div>
+        <div class="sym"><svg viewBox="0 0 78 44" aria-hidden="true" stroke="#26252B" stroke-width="2.2" fill="none" stroke-linecap="round"><line x1="4" y1="22" x2="25" y2="22"/><circle cx="39" cy="22" r="14"/><text x="39" y="28" font-size="17" font-weight="700" text-anchor="middle" stroke="none" fill="#26252B">A</text><line x1="53" y1="22" x2="74" y2="22"/></svg><b>電流計</b><span>まるに A</span></div>
+        <div class="sym"><svg viewBox="0 0 78 44" aria-hidden="true" stroke="#26252B" stroke-width="2.2" fill="none" stroke-linecap="round"><line x1="4" y1="22" x2="25" y2="22"/><circle cx="39" cy="22" r="14"/><text x="39" y="28" font-size="17" font-weight="700" text-anchor="middle" stroke="none" fill="#26252B">V</text><line x1="53" y1="22" x2="74" y2="22"/></svg><b>電圧計</b><span>まるに V</span></div>
+        </div>
+      </div>
+      <div class="ecard">
+        <h3>電流・電圧・抵抗の単位 <span class="dmark">★だいじ</span></h3>
+        <table class="utbl">
+          <tr><th>量</th><th>記号</th><th>単位</th><th>イメージ</th></tr>
+          <tr><td>電流</td><td class="u">I</td><td class="u">A（アンペア）</td><td>流れる電気の量</td></tr>
+          <tr><td>電圧</td><td class="u">V</td><td class="u">V（ボルト）</td><td>電流を流そうとするはたらき</td></tr>
+          <tr><td>抵抗</td><td class="u">R</td><td class="u">Ω（オーム）</td><td>電流の流れにくさ</td></tr>
+        </table>
+        <div class="ex"><b>1A ＝ 1000mA</b>。200mA → 0.2A のように、計算の前に A になおす。</div>
+      </div>
+      <div class="cmp">
+        <div class="ecard">
+          <h3>直列回路 <span class="dmark">★だいじ</span></h3>
+          <svg viewBox="0 0 240 150" role="img" aria-label="直列回路：電源と抵抗R1、R2が1本の道でつながっている" stroke="#26252B" stroke-width="2.2" fill="none" stroke-linecap="round">
+  <polyline points="30,61 30,20 60,20"/><rect x="60" y="12" width="44" height="16" fill="#DCEFE9"/><line x1="104" y1="20" x2="136" y2="20"/><rect x="136" y="12" width="44" height="16" fill="#DCEFE9"/><polyline points="180,20 210,20 210,130 30,130 30,89"/>
+  <line x1="30" y1="61" x2="30" y2="71"/><line x1="16" y1="71" x2="44" y2="71"/><line x1="22" y1="79" x2="38" y2="79" stroke-width="4.5"/><line x1="30" y1="79" x2="30" y2="89"/>
+  <text x="82" y="46" font-size="13" text-anchor="middle" stroke="none" fill="#0A5A4F" font-weight="700">R₁</text><text x="158" y="46" font-size="13" text-anchor="middle" stroke="none" fill="#0A5A4F" font-weight="700">R₂</text>
+  <path d="M120,124 l10,6 l-10,6" stroke="#C24E37"/><text x="120" y="118" font-size="12" text-anchor="middle" stroke="none" fill="#C24E37">電流</text>
+</svg>
+          <p>道が<span class="hlm">1本</span>だけ。</p>
+          <div class="fx">I ＝ I₁ ＝ I₂<small>電流はどこも同じ</small></div>
+          <div class="fx">V ＝ V₁ ＋ V₂<small>電圧は分かれる</small></div>
+        </div>
+        <div class="ecard">
+          <h3>並列回路 <span class="dmark">★だいじ</span></h3>
+          <svg viewBox="0 0 240 150" role="img" aria-label="並列回路：電源から道が2つに分かれ、それぞれに抵抗R1、R2がある" stroke="#26252B" stroke-width="2.2" fill="none" stroke-linecap="round">
+  <polyline points="30,61 30,20 210,20 210,130 30,130 30,89"/>
+  <line x1="100" y1="20" x2="100" y2="50"/><rect x="92" y="50" width="16" height="44" fill="#DCEFE9"/><line x1="100" y1="94" x2="100" y2="130"/>
+  <line x1="160" y1="20" x2="160" y2="50"/><rect x="152" y="50" width="16" height="44" fill="#DCEFE9"/><line x1="160" y1="94" x2="160" y2="130"/>
+  <circle cx="100" cy="20" r="3" fill="#26252B"/><circle cx="100" cy="130" r="3" fill="#26252B"/>
+  <line x1="30" y1="61" x2="30" y2="71"/><line x1="16" y1="71" x2="44" y2="71"/><line x1="22" y1="79" x2="38" y2="79" stroke-width="4.5"/><line x1="30" y1="79" x2="30" y2="89"/>
+  <text x="78" y="77" font-size="13" text-anchor="middle" stroke="none" fill="#0A5A4F" font-weight="700">R₁</text><text x="186" y="77" font-size="13" text-anchor="middle" stroke="none" fill="#0A5A4F" font-weight="700">R₂</text>
+  <path d="M60,124 l10,6 l-10,6" stroke="#C24E37"/><text x="60" y="118" font-size="12" text-anchor="middle" stroke="none" fill="#C24E37">電流</text>
+</svg>
+          <p>道が<span class="hlm">枝分かれ</span>している。</p>
+          <div class="fx">I ＝ I₁ ＋ I₂<small>電流は分かれる</small></div>
+          <div class="fx">V ＝ V₁ ＝ V₂<small>電圧はどこも同じ</small></div>
+        </div>
+      </div>
+      <div class="ecard" style="margin-top:12px">
+        <h3>電流計・電圧計のつなぎ方 <span class="dmark">★だいじ</span></h3>
+        <p><b>電流計</b>：はかりたい所に<span class="hlm">直列</span>につなぐ。</p>
+        <p><b>電圧計</b>：はかりたい所に<span class="hlm">並列</span>につなぐ。</p>
+        <p>＋端子は電源の＋極側へ。－端子は、まず<span class="hlm">いちばん大きい値</span>（電流計なら 5A）からつなぐ。針のふれが小さければ小さい端子にかえる。</p>
+        <div class="ex">電流計を並列につなぐと大きな電流が流れてこわれるので、ぜったいにダメ。</div>
+      </div>
+      <div class="ecard">
+        <h3>電流の向き</h3>
+        <p>電流は電源の <span class="hlm">＋極 → 回路 → －極</span> の向きに流れる。</p>
+        <div class="ex">電子（－の電気をもつ小さい粒）は、反対に －極 → ＋極 へ動いているよ。</div>
+      </div>
+    </section>
 
+    <section class="block" id="ecalc">
+      <h2><span class="no">06</span>電気の計算</h2>
+      <p class="sec-lead">オームの法則・合成抵抗・電力・熱量・電力量。式と単位をセットでおぼえよう。</p>
+      <div class="ecard">
+        <h3>オームの法則 <span class="dmark">★だいじ</span></h3>
+        <div class="tri">
+          <svg viewBox="0 0 130 112" role="img" aria-label="オームの法則の三角形。上がV、下の左がR、右がI">
+  <polygon points="65,6 124,106 6,106" fill="#DCEFE9" stroke="#0A5A4F" stroke-width="2.5" stroke-linejoin="round"/>
+  <line x1="34" y1="60" x2="96" y2="60" stroke="#0A5A4F" stroke-width="2.5"/><line x1="65" y1="60" x2="65" y2="106" stroke="#0A5A4F" stroke-width="2.5"/>
+  <text x="65" y="50" font-size="26" font-weight="700" text-anchor="middle" fill="#0A5A4F" font-family="Atkinson Hyperlegible,sans-serif">V</text>
+  <text x="44" y="96" font-size="24" font-weight="700" text-anchor="middle" fill="#0A5A4F" font-family="Atkinson Hyperlegible,sans-serif">R</text>
+  <text x="86" y="96" font-size="24" font-weight="700" text-anchor="middle" fill="#0A5A4F" font-family="Atkinson Hyperlegible,sans-serif">I</text>
+</svg>
+          <div>
+            <div class="fx">V ＝ R × I</div><br>
+            <div class="fx">I ＝ V ÷ R</div><br>
+            <div class="fx">R ＝ V ÷ I</div>
+          </div>
+        </div>
+        <p>求めたい文字を指でかくすと、残りが式になるよ（上下は ÷、横どうしは ×）。</p>
+        <div class="ex">例：10Ω に 0.3A → V＝10×0.3＝<b>3V</b>　／　6V で 0.2A → R＝6÷0.2＝<b>30Ω</b></div>
+      </div>
+      <div class="ecard">
+        <h3>全体の抵抗（合成抵抗） <span class="dmark">★だいじ</span></h3>
+        <div class="fx">直列：R ＝ R₁ ＋ R₂</div><br>
+        <div class="fx">並列：1/R ＝ 1/R₁ ＋ 1/R₂</div>
+        <p>直列は全体の抵抗が<span class="hlm">大きく</span>なり、並列は<span class="hlm">どちらの抵抗よりも小さく</span>なる。</p>
+        <div class="ex">例：直列 10Ω と 20Ω → <b>30Ω</b>　／　並列 3Ω と 6Ω → 1/R＝1/3＋1/6＝1/2 → <b>2Ω</b><br>同じ抵抗2つを並列にすると、ちょうど半分。</div>
+      </div>
+      <div class="ecard">
+        <h3>電力 <span class="dmark">★だいじ</span></h3>
+        <div class="fx">電力〔W〕＝ 電圧〔V〕× 電流〔A〕</div>
+        <p>1秒あたりに使う電気のエネルギー。単位は <b>W（ワット）</b>。大きいほど、明るい・熱い。</p>
+        <div class="ex">例：100V で 2A → 100×2＝<b>200W</b></div>
+      </div>
+      <div class="ecard">
+        <h3>熱量 <span class="dmark">★だいじ</span></h3>
+        <div class="fx">熱量〔J〕＝ 電力〔W〕× 時間〔秒〕</div>
+        <p>電熱線から出る熱の量。単位は <b>J（ジュール）</b>。時間は<span class="hlm">秒</span>になおすのを忘れずに。</p>
+        <div class="ex">例：6W で 5分 → 6×300＝<b>1800J</b></div>
+      </div>
+      <div class="ecard">
+        <h3>電力量</h3>
+        <div class="fx">電力量〔J〕＝ 電力〔W〕× 時間〔秒〕</div><br>
+        <div class="fx">電力量〔Wh〕＝ 電力〔W〕× 時間〔時間〕</div>
+        <p>使った電気エネルギーの合計。<b>1Wh ＝ 3600J</b>、<b>1kWh ＝ 1000Wh</b>。</p>
+        <div class="ex">例：1200W のドライヤーを 30分 → 1200×0.5＝<b>600Wh</b></div>
+      </div>
+    </section>
+  </div>
   <!-- ===== クイズ ===== -->
   <div id="view-quiz" class="view" role="tabpanel" aria-labelledby="tab-quiz">
     <div class="qhead">
@@ -273,7 +416,7 @@ footer{padding:40px 0 10px;color:var(--muted);font-size:12px;text-align:center}
     <button class="reset" id="btn-reset">記録をリセット</button>
   </div>
 
-  <footer>化学式れんしゅう帳 · 2026</footer>
+  <footer>化学式・電気れんしゅう帳 · 2026</footer>
 </main>
 
 <div class="tabbar" role="tablist">
@@ -360,7 +503,95 @@ const REACTIONS = [
  {eq:'HCl + NaOH -> NaCl + H2O', n:'塩酸と水酸化ナトリウムの中和'},
  {eq:'CH4 + 2O2 -> CO2 + 2H2O', n:'メタン（都市ガス）が燃える'},
 ];
-const LEVELS = ['', '記号 → 名前', '名前 → 記号', '化学式を読む', '化学式を書く', '原子を数える', '化学反応式'];
+
+/* ================= 電気（回路・計算） ================= */
+const DENKI = [
+ {t:'記号：電池', q:'回路図でこの記号 ─┤┃─（長い線と短い太線）は？', a:'電源（電池）', w:['抵抗器','スイッチ','電球'], e:'長い線が＋極、短い太線が－極の電源（電池）。'},
+ {t:'記号：電球', q:'回路図で「まるの中に ×」の記号は？', a:'電球', w:['電流計','電圧計','抵抗器'], e:'まるに × が電球。まるに A は電流計、まるに V は電圧計。'},
+ {t:'記号：電流計', q:'回路図で「まるの中に A」の記号は？', a:'電流計', w:['電圧計','電球','電源'], e:'A はアンペア（電流の単位）→ 電流計。'},
+ {t:'記号：電圧計', q:'回路図で「まるの中に V」の記号は？', a:'電圧計', w:['電流計','電球','抵抗器'], e:'V はボルト（電圧の単位）→ 電圧計。'},
+ {t:'記号：抵抗器', q:'回路図で「長方形」の記号は？', a:'抵抗器', w:['電球','電源','スイッチ'], e:'長方形は抵抗器（電熱線など）。'},
+ {t:'電池の＋極', q:'電池の記号で、＋極はどっち？', a:'長いほうの線', w:['短いほうの線','どちらでもない','まるのほう'], e:'長い線が＋極、短い線が－極。'},
+ {t:'電流の単位', q:'電流の単位は？', a:'A（アンペア）', w:['V（ボルト）','Ω（オーム）','W（ワット）'], e:'電流 A、電圧 V、抵抗 Ω、電力 W。'},
+ {t:'電圧の単位', q:'電圧の単位は？', a:'V（ボルト）', w:['A（アンペア）','Ω（オーム）','J（ジュール）'], e:'電圧の単位は V（ボルト）。'},
+ {t:'抵抗の単位', q:'抵抗の単位は？', a:'Ω（オーム）', w:['A（アンペア）','V（ボルト）','W（ワット）'], e:'抵抗の単位は Ω（オーム）。'},
+ {t:'mAとA', q:'500mA は何A？', a:'0.5A', w:['5A','50A','0.05A'], e:'1A＝1000mA なので 500÷1000＝0.5A。'},
+ {t:'電流計のつなぎ方', q:'電流計は、はかりたい所にどうつなぐ？', a:'直列につなぐ', w:['並列につなぐ','どちらでもよい','電源に直接つなぐ'], e:'電流計は直列、電圧計は並列。'},
+ {t:'電圧計のつなぎ方', q:'電圧計は、はかりたい所にどうつなぐ？', a:'並列につなぐ', w:['直列につなぐ','どちらでもよい','電源の－極だけにつなぐ'], e:'電圧計は並列、電流計は直列。'},
+ {t:'－端子のえらび方', q:'電流の大きさが予想できないとき、電流計の－端子は？', a:'いちばん大きい5Aの端子', w:['いちばん小さい50mAの端子','500mAの端子','どれでもよい'], e:'こわさないように、まず最大の 5A 端子から。'},
+ {t:'電流の向き', q:'電流はどの向きに流れる？', a:'＋極から出て－極へ', w:['－極から出て＋極へ','両方から中央へ','流れる向きは決まっていない'], e:'電流は＋極→－極。電子の動きはその反対。'},
+ {t:'直列の電流', q:'直列回路の電流は？', a:'どこも同じ', w:['分かれて小さくなる','電源の近くほど大きい','抵抗が大きい所ほど大きい'], e:'直列：I＝I₁＝I₂。道が1本だから。'},
+ {t:'直列の電圧', q:'直列回路の電圧は？', a:'各部分の電圧の和が全体の電圧', w:['どこも同じ','いちばん大きい部分と同じ','各部分の差が全体の電圧'], e:'直列：V＝V₁＋V₂。'},
+ {t:'並列の電流', q:'並列回路の電流は？', a:'枝分かれした電流の和が全体の電流', w:['どこも同じ','いちばん小さい枝と同じ','枝分かれした電流の差が全体'], e:'並列：I＝I₁＋I₂。'},
+ {t:'並列の電圧', q:'並列回路の電圧は？', a:'どこも同じ', w:['各部分の和が全体','抵抗が大きいほど小さい','電源から遠いほど小さい'], e:'並列：V＝V₁＝V₂。'},
+ {t:'オームの法則', q:'【公式】オームの法則で、電圧 V を求める式は？', a:'V＝R×I', w:['V＝R÷I','V＝I÷R','V＝R＋I'], e:'電圧＝抵抗×電流。'},
+ {t:'オームの法則(I)', q:'【公式】電流 I を求める式は？', a:'I＝V÷R', w:['I＝V×R','I＝R÷V','I＝V－R'], e:'電流＝電圧÷抵抗。'},
+ {t:'オームの法則(R)', q:'【公式】抵抗 R を求める式は？', a:'R＝V÷I', w:['R＝V×I','R＝I÷V','R＝V＋I'], e:'抵抗＝電圧÷電流。'},
+ {t:'直列の合成抵抗', q:'【公式】直列につないだ抵抗全体 R は？', a:'R＝R₁＋R₂', w:['1/R＝1/R₁＋1/R₂','R＝R₁×R₂','R＝R₁－R₂'], e:'直列は足し算。全体の抵抗は大きくなる。'},
+ {t:'並列の合成抵抗', q:'【公式】並列につないだ抵抗全体 R は？', a:'1/R＝1/R₁＋1/R₂', w:['R＝R₁＋R₂','R＝R₁×R₂','R＝R₁－R₂'], e:'並列は逆数の和。全体の抵抗はどちらよりも小さくなる。'},
+ {t:'並列の抵抗の大きさ', q:'2つの抵抗を並列につなぐと、全体の抵抗は？', a:'どちらの抵抗よりも小さくなる', w:['2つの和になる','大きいほうと同じになる','どちらの抵抗よりも大きくなる'], e:'電流の通り道がふえるので、流れやすくなる＝抵抗は小さくなる。'},
+ {t:'電力の式', q:'【公式】電力〔W〕を求める式は？', a:'電圧×電流', w:['電圧÷電流','電流÷電圧','電圧＋電流'], e:'電力〔W〕＝電圧〔V〕×電流〔A〕。'},
+ {t:'熱量の式', q:'【公式】熱量〔J〕を求める式は？', a:'電力〔W〕×時間〔秒〕', w:['電力〔W〕×時間〔分〕','電圧〔V〕×時間〔秒〕','電力〔W〕÷時間〔秒〕'], e:'熱量〔J〕＝電力〔W〕×時間〔秒〕。時間は秒！'},
+ {t:'電力の単位', q:'電力の単位は？', a:'W（ワット）', w:['J（ジュール）','V（ボルト）','Ω（オーム）'], e:'電力は W、熱量・電力量は J。'},
+ {t:'熱量の単位', q:'熱量の単位は？', a:'J（ジュール）', w:['W（ワット）','A（アンペア）','℃'], e:'熱量の単位は J（ジュール）。'},
+ {t:'WhとJ', q:'1Wh は何J？', a:'3600J', w:['60J','1000J','100J'], e:'1Wh＝1W×3600秒＝3600J。'},
+];
+const DK = Object.fromEntries(DENKI.map((d,i)=>[String(i),d]));
+const ECALC_NAME = {ohmV:'オームの法則（電圧）', ohmI:'オームの法則（電流）', ohmR:'オームの法則（抵抗）', ser:'直列の合成抵抗', serI:'直列回路の電流', par:'並列の合成抵抗', parI:'並列回路の電流', pw:'電力', pwI:'電力から電流', heat:'熱量', wh:'電力量'};
+const nf = x => String(+(+x).toFixed(3));
+/* 電気の計算問題：id = "種類|数1|数2" … 同じidなら同じ問題（ふくしゅう用） */
+function ecalc(id){
+  const [k,a0,b0] = id.split('|'); const a=+a0, b=+b0;
+  const mk = (prompt, ans, unit, wrong, explain) => {
+    const seen = new Set([nf(ans)]); const ws=[];
+    const ok2 = x => x>0 && isFinite(x) && Math.abs(x*100-Math.round(x*100))<1e-6 && x>=ans/100 && x<=ans*100;
+    [...wrong, ans*2, ans/2, ans*10, ans/10, ans*3, ans+1, ans+2].forEach(x=>{ const v=nf(x); if(ok2(x) && !seen.has(v) && ws.length<3){ seen.add(v); ws.push(v); } });
+    return {k, prompt, ans:nf(ans)+unit, wrong:ws.map(v=>v+unit), explain};
+  };
+  if(k==='ohmV'){ const ma=b>=10; const I=ma?b/1000:b; const V=a*I;
+    return mk(`${a}Ω の抵抗に ${ma?b+'mA':b+'A'} の電流が流れている。電圧は何V？`, V, 'V', [a/I, I/a, ma?a*b:a+I],
+      `V＝R×I ＝ ${a}×${nf(I)} ＝ <b>${nf(V)}V</b>${ma?`（${b}mA＝${nf(I)}A になおす）`:''}`); }
+  if(k==='ohmI'){ const I=a/b;
+    return mk(`${b}Ω の抵抗に ${a}V の電圧をかけた。流れる電流は何A？`, I, 'A', [a*b, b/a, a-b>0?a-b:a+b],
+      `I＝V÷R ＝ ${a}÷${b} ＝ <b>${nf(I)}A</b>`); }
+  if(k==='ohmR'){ const ma=b>=10; const I=ma?b/1000:b; const R=a/I;
+    return mk(`ある抵抗に ${a}V の電圧をかけたら ${ma?b+'mA':b+'A'} の電流が流れた。抵抗は何Ω？`, R, 'Ω', [a*I, I/a, ma?a/b:a+I],
+      `R＝V÷I ＝ ${a}÷${nf(I)} ＝ <b>${nf(R)}Ω</b>${ma?`（${b}mA＝${nf(I)}A になおす）`:''}`); }
+  if(k==='ser'){ return mk(`${a}Ω と ${b}Ω の抵抗を直列につないだ。全体の抵抗は何Ω？`, a+b, 'Ω', [a*b/(a+b), Math.abs(a-b)||a*b, a*b],
+      `直列は R＝R₁＋R₂ ＝ ${a}＋${b} ＝ <b>${a+b}Ω</b>`); }
+  if(k==='serI'){ const [r1,r2]=[a,b]; const V=(r1+r2)*0.2; 
+    return mk(`${r1}Ω と ${r2}Ω を直列につなぎ、${nf(V)}V の電源につないだ。回路を流れる電流は何A？`, 0.2, 'A', [V/r1, V/r2, V*(r1+r2)],
+      `全体の抵抗 ${r1}＋${r2}＝${r1+r2}Ω。I＝V÷R ＝ ${nf(V)}÷${r1+r2} ＝ <b>0.2A</b>`); }
+  if(k==='par'){ const R=a*b/(a+b);
+    return mk(`${a}Ω と ${b}Ω の抵抗を並列につないだ。全体の抵抗は何Ω？`, R, 'Ω', [a+b, Math.abs(a-b)||a+b+1, (a+b)/2],
+      `1/R＝1/${a}＋1/${b}＝${nf(1/R)===String(1/R)?'':''}${(a+b)/gcd(a+b,a*b)}/${a*b/gcd(a+b,a*b)} → R＝<b>${nf(R)}Ω</b>（どちらの抵抗より小さい）`); }
+  if(k==='parI'){ const V=a, r=b; const I=V/r*2;
+    return mk(`${r}Ω の抵抗2つを並列にして ${V}V の電源につないだ。電源から流れ出る電流は何A？`, I, 'A', [V/r, V/(r*2), V*r],
+      `1本あたり ${V}÷${r}＝${nf(V/r)}A。並列は電流の和だから ${nf(V/r)}＋${nf(V/r)}＝<b>${nf(I)}A</b>`); }
+  if(k==='pw'){ return mk(`${a}V の電圧で ${b}A の電流が流れた。電力は何W？`, a*b, 'W', [a/b, b/a, a+b],
+      `電力＝電圧×電流 ＝ ${a}×${b} ＝ <b>${nf(a*b)}W</b>`); }
+  if(k==='pwI'){ return mk(`「${a}V－${b}W」の電気器具を ${a}V で使った。流れる電流は何A？`, b/a, 'A', [a*b, a/b, b-a>0?b-a:a+b],
+      `電流＝電力÷電圧 ＝ ${b}÷${a} ＝ <b>${nf(b/a)}A</b>`); }
+  if(k==='heat'){ const t=b*60; return mk(`${a}W の電熱線に ${b}分間 電流を流した。発生した熱量は何J？`, a*t, 'J', [a*b, a*t/60/60, a*t*2],
+      `時間を秒に：${b}分＝${t}秒。熱量＝${a}×${t} ＝ <b>${nf(a*t)}J</b>`); }
+  if(k==='wh'){ const h=b/60; return mk(`${a}W の電気器具を ${b}分間 使った。電力量は何Wh？`, a*h, 'Wh', [a*b, a*b*60, a/h],
+      `時間を「時間」に：${b}分＝${b}/60時間。電力量＝${a}×${b}÷60 ＝ <b>${nf(a*h)}Wh</b>`); }
+}
+function gcd(x,y){ return y?gcd(y,x%y):x; }
+const ECALC_SETS = {
+  ohmV:[[10,0.3],[5,2],[20,0.5],[15,0.4],[30,200],[20,150],[6,1.5],[40,250]],
+  ohmI:[[6,3],[12,4],[3,15],[9,30],[6,20],[10,5],[4,8],[1.5,5]],
+  ohmR:[[6,0.2],[3,0.5],[12,300],[9,0.3],[5,250],[1.5,100],[8,0.4],[4,200]],
+  ser:[[10,20],[5,15],[30,20],[4,6],[12,8]],
+  serI:[[10,20],[5,15],[20,40],[10,5],[15,15]],
+  par:[[3,6],[10,10],[4,12],[20,30],[6,12],[2,2],[10,15],[5,20]],
+  parI:[[6,3],[12,4],[6,10],[3,6],[10,20]],
+  pw:[[100,2],[6,1.5],[100,0.5],[3,0.4],[12,2]],
+  pwI:[[100,1200],[100,600],[100,40],[6,9],[100,1000]],
+  heat:[[6,5],[10,2],[4,10],[12,3],[30,1]],
+  wh:[[1200,30],[600,20],[1000,15],[40,90],[800,45]],
+};
+const LEVELS = ['', '記号 → 名前', '名前 → 記号', '化学式を読む', '化学式を書く', '原子を数える', '化学反応式', '電気回路', '電気の計算'];
 const EL = Object.fromEntries(ELEMENTS.map(e=>[e.s,e]));
 const CP = Object.fromEntries(COMPOUNDS.map(c=>[c.f,c]));
 const RX = Object.fromEntries(REACTIONS.map((r,i)=>[String(i),r]));
@@ -498,6 +729,12 @@ const GEN = {
     const ansT=eqText(l,rr);
     return {type:'rxpick', id:key, prompt:`「${r.n}」の正しい化学反応式は？`, big:'', eqOpts:true, opts:shuffle([ansT,...wrong]), ans:ansT,
       explain:`左：${atomStr(sideAtoms(l))}／右：${atomStr(sideAtoms(rr))} で、左右の原子の数がそろっているのが正解。`}; },
+  // L7
+  denki(id){ const key=id??String(Math.floor(Math.random()*DENKI.length)); const d=DK[key];
+    return {type:'denki', id:key, prompt:d.q, big:'', opts:shuffle([d.a,...d.w]), ans:d.a, explain:d.e}; },
+  // L8
+  ecalc(id){ let key=id; if(key==null){ const ks=Object.keys(ECALC_SETS); const k=rnd(ks); key=k+'|'+rnd(ECALC_SETS[k]).join('|'); }
+    const c=ecalc(key); return {type:'ecalc', id:key, prompt:c.prompt, big:'', opts:shuffle([c.ans,...c.wrong]), ans:c.ans, unitOpts:true, explain:c.explain}; },
 };
 const BY_LEVEL = {
   1:[()=>GEN.sym2name(), ()=>GEN.sym2name(), ()=>GEN.tf()],
@@ -506,11 +743,13 @@ const BY_LEVEL = {
   4:[()=>GEN.name2f(null,4), ()=>GEN.name2f(null,4), ()=>GEN.f2name(null,5)],
   5:[()=>GEN.count(null,true), ()=>GEN.total(), ()=>GEN.name2f(null,5)],
   6:[()=>GEN.rxcoef(), ()=>GEN.rxpick()],
+  7:[()=>GEN.denki()],
+  8:[()=>GEN.ecalc(), ()=>GEN.ecalc(), ()=>GEN.denki(String(18+Math.floor(Math.random()*11)))],
 };
 const REGEN = { sym2name:id=>GEN.sym2name(id), tf:id=>GEN.tf(id), name2sym:id=>GEN.name2sym(id), use2sym:id=>GEN.use2sym(id),
   f2name:id=>GEN.f2name(id), count:id=>GEN.count(id,false), countAdv:id=>GEN.count(id,true), name2f:id=>GEN.name2f(id,4), name2fAdv:id=>GEN.name2f(id,5),
-  total:id=>GEN.total(id), rxcoef:id=>GEN.rxcoef(id), rxpick:id=>GEN.rxpick(id) };
-const LV_OF = {sym2name:1,tf:1,name2sym:2,use2sym:2,f2name:3,count:3,name2f:4,name2fAdv:5,countAdv:5,total:5,rxcoef:6,rxpick:6};
+  total:id=>GEN.total(id), rxcoef:id=>GEN.rxcoef(id), rxpick:id=>GEN.rxpick(id), denki:id=>GEN.denki(id), ecalc:id=>GEN.ecalc(id) };
+const LV_OF = {sym2name:1,tf:1,name2sym:2,use2sym:2,f2name:3,count:3,name2f:4,name2fAdv:5,countAdv:5,total:5,rxcoef:6,rxpick:6,denki:7,ecalc:8};
 
 function nextQuestion(){
   const due = Object.entries(S.items).filter(([k,v])=>v.due<=S.qn && !S.recent.slice(-2).includes(k));
@@ -533,14 +772,14 @@ let cur=null, answered=false;
 function renderHead(){
   document.getElementById('lv-num').textContent=S.level;
   document.getElementById('lv-label').textContent=LEVELS[S.level];
-  document.getElementById('lv-bar').innerHTML=[1,2,3,4,5,6].map(i=>`<i class="${i<=S.level?'on':''}"></i>`).join('');
+  document.getElementById('lv-bar').innerHTML=[1,2,3,4,5,6,7,8].map(i=>`<i class="${i<=S.level?'on':''}"></i>`).join('');
   document.getElementById('st-streak').textContent=S.streak;
   document.getElementById('st-total').textContent=S.total;
   document.getElementById('st-rate').textContent=S.total?Math.round(S.correct/S.total*100)+'%':'–';
   const weak=Object.entries(S.items).filter(([k,v])=>v.wrong>0 && v.box<2).sort((a,b)=>b[1].wrong-a[1].wrong).slice(0,16);
   const wl=document.getElementById('weak-list');
   wl.innerHTML = weak.length ? weak.map(([k,v])=>{ const id=k.slice(k.indexOf(':')+1); const type=k.slice(0,k.indexOf(':'));
-    let label; if(type.startsWith('rx')) label=RX[id].n; else if(EL[id]) label=`<span class="chem">${id}</span>${EL[id].n}`; else label=`<span class="chem">${fmt(id)}</span>${CP[id]?CP[id].n:''}`;
+    let label; if(type.startsWith('rx')) label=RX[id].n; else if(type==='denki') label=DK[id]?DK[id].t:''; else if(type==='ecalc') label=ECALC_NAME[id.split('|')[0]]||'電気の計算'; else if(EL[id]) label=`<span class="chem">${id}</span>${EL[id].n}`; else label=`<span class="chem">${fmt(id)}</span>${CP[id]?CP[id].n:''}`;
     return `<li>${label}<em>×${v.wrong}</em></li>`; }).join('') : '<li class="quiet" style="border:0;background:none;padding:0">まだないよ。</li>';
 }
 function show(){
@@ -570,7 +809,7 @@ function answer(v){
   S.items[cur.key]=it; S.recent=[...S.recent,cur.key].slice(-5);
   // レベル調整（ふくしゅう問題はレベルを下げない）
   let msg='';
-  if(ok){ S.streak++; S.miss=0; if(S.streak%3===0 && S.level<6){ S.level++; msg=`レベル${S.level}「${LEVELS[S.level]}」にアップ！`; } }
+  if(ok){ S.streak++; S.miss=0; if(S.streak%3===0 && S.level<8){ S.level++; msg=`レベル${S.level}「${LEVELS[S.level]}」にアップ！`; } }
   else { S.streak=0; S.miss++; if(S.miss>=2 && S.level>1 && !cur.review){ S.level--; S.miss=0; msg=`いったんレベル${S.level}で練習しよう`; } }
   save();
   const praise = rnd(['せいかい！','その調子！','ばっちり！','いいね！']);
