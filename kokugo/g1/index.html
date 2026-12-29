@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>国語れんしゅう帳 中1 〜漢字・文法・読解〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F3EDE1; --ink:#26252B; --muted:#6B6870; --line:#E4DCCD;
+  --accent:#7A5AA0; --accent-ink:#57407A; --accent-soft:#E6DFF2;
+  --bad:#C24E37; --bad-soft:#F8E2DA; --marker:#F6D873;
+  --radius:14px;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --num:"Atkinson Hyperlegible","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 34px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-family:var(--num);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,6.5vw,38px);line-height:1.3;margin:6px 0 4px;font-weight:700}
+h1 .mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.hero-num{font-family:var(--num);font-weight:700;font-size:clamp(40px,11vw,64px);line-height:1.15;color:var(--accent);margin:16px 0 0}
+.hero-cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(250,246,238,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:18px -18px 0;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.sub::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+nav.sub a:hover{border-color:var(--accent);color:var(--accent-ink)}
+section.block{padding:32px 0 8px;scroll-margin-top:60px}
+h2{font-size:23px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--num);color:var(--accent);font-size:18px}
+.sec-lead{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmark{font-size:12px;font-weight:700;color:#8A5B00;background:var(--marker);border-radius:99px;padding:2px 10px}
+.formula{font-family:var(--num);font-weight:700;font-size:19px;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:10px;padding:10px 14px;margin:10px 0}
+.hl{background:linear-gradient(transparent 60%,var(--marker) 60%);font-weight:700}
+.ex{font-size:15px;color:var(--muted);background:var(--paper-2);border-radius:10px;padding:9px 13px;margin-top:10px}
+.ex b{color:var(--ink)}
+.qbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:16px;margin-bottom:10px;transition:all .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt.correct{border-color:#2E8B57;background:#E7F4EC;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E7F4EC;border:1.5px solid #2E8B57}
+.fb.ng{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nextbtn{margin-top:14px;width:100%;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:14px;font-size:16px;display:none}
+.nextbtn.show{display:block}
+.stats{font-family:var(--num);color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+footer{padding:30px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">kokugo ・ 中学1年</div>
+    <h1><span class="mk">国語</span>れんしゅう帳</h1>
+    <p class="lead">漢字・文法・読解・ことばのきまり。国語の土台を作ろう。</p>
+    <div class="hero-num">8つ</div>
+    <p class="hero-cap">＝ 品詞の分類の数</p>
+  </div>
+</header>
+
+<nav class="sub">
+  <a href="#kanji">漢字</a>
+  <a href="#bunpo">文法</a>
+  <a href="#dokkai">読解</a>
+  <a href="#kotoba">ことばのきまり</a>
+  <a href="#quiz">クイズ</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="kanji">
+  <h2><span class="no">01</span>漢字</h2>
+  <p class="sec-lead">部首と成り立ちを知ると、漢字は覚えやすくなるよ。</p>
+  <div class="card">
+    <h3>部首（へん・つくり・かんむり） <span class="dmark">★だいじ</span></h3>
+    <p>漢字の共通な部分を<span class="hl">部首</span>という。部首で意味のグループがわかるよ。</p>
+    <div class="ex">きへん（木）→ 木に関係：林・枝・根<br>さんずい（氵）→ 水に関係：池・海・深<br>うかんむり（宀）→ 家に関係：家・安・宿</div>
+  </div>
+  <div class="card">
+    <h3>同音異義語 <span class="dmark">★だいじ</span></h3>
+    <p>読み方は同じでも、意味と漢字がちがう言葉だよ。</p>
+    <div class="ex">「かん」→ 干（かんそう）・問（しつもん）・感（かんどう）<br>「こう」→ 効（こうか）・向（ほうこう）・考（かんがえる）</div>
+  </div>
+  <div class="card">
+    <h3>対義語と類義語</h3>
+    <p><span class="hl">対義語</span>は反対の意味の語、<span class="hl">類義語</span>は似た意味の語。</p>
+    <div class="ex">対義語：大きい⇔小さい、遠い⇔近い<br>類義語：たから⇔宝物、おどろく⇔驚く</div>
+  </div>
+</section>
+
+<section class="block" id="bunpo">
+  <h2><span class="no">02</span>文法</h2>
+  <p class="sec-lead">文節と品詞。国語の文法のきほんだよ。</p>
+  <div class="card">
+    <h3>文の組み立て <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">文節</span>は文を小さく区切った単位。<span class="hl">単語</span>は文学上最も小さい単位だよ。</p>
+    <div class="ex">主語（〜が・〜は）・述語（どうした・どんなだ・なんだ）・修飾語 に分けて考える</div>
+  </div>
+  <div class="card">
+    <h3>品詞の分類 <span class="dmark">★だいじ</span></h3>
+    <p>単語は<span class="hl">8つ</span>の品詞に分かれるよ。</p>
+    <div class="ex"><b>名詞</b>（ものの名前）・<b>動詞</b>（動作）・<b>形容詞</b>（いで終わる）・<b>形容動詞</b>（だで終わる）<br><b>副詞</b>（状態を表す）・<b>連体詞</b>（名詞を修飾）・<b>接続詞</b>（つなぐ）・<b>感動詞</b>（気持ち）</div>
+  </div>
+  <div class="card">
+    <h3>形容詞と形容動詞 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">形容詞</span>は終止形が「い」、<span class="hl">形容動詞</span>は終止形が「だ」で終わるよ。</p>
+    <div class="ex">形容詞：高い・明るい ／ 形容動詞：静かだ・勇気だ</div>
+  </div>
+</section>
+
+<section class="block" id="dokkai">
+  <h2><span class="no">03</span>読解</h2>
+  <p class="sec-lead">説明文と物語文。読むときのポイントを押さえよう。</p>
+  <div class="card">
+    <h3>説明文の読み方 <span class="dmark">★だいじ</span></h3>
+    <p>段落ごとに<span class="hl">キーフレーズ</span>を見つけて、話の流れを動かします。<span class="hl">「しかし」</span>や<span class="hl">「つまり」</span>
+    の前後には大事な内容が入るよ。</p>
+    <div class="ex">要点：各段落の言いたいことをまとめたもの。要旨：文章全体の言いたいこと。</div>
+  </div>
+  <div class="card">
+    <h3>物語文の読み方 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">場面</span>（時間・場所・人物）、<span class="hl">人物の心情</span>、<span class="hl">行動</span> の3つを追いかけると、話を正確にあえるよ。</p>
+    <div class="ex">心情は「うれしい」「悲しい」のような言葉だけでなく、行動や会話からも読み取れる</div>
+  </div>
+</section>
+
+<section class="block" id="kotoba">
+  <h2><span class="no">04</span>ことばのきまり</h2>
+  <p class="sec-lead">敬語と慣用句。作文や面接でも役立つよ。</p>
+  <div class="card">
+    <h3>敬語の3種類 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">尊敬語</span>は相手の动作を高める、<span class="hl">謙譲語</span>は自分の动作を低くして相手を高める、
+    <span class="hl">丁寧語</span>は文全体を丁寧にする言葉だよ。</p>
+    <div class="ex">尊敬：見る→ごらんになる ／ 謙譲：行く→まいります ／ 丁寧：〜です・〜ます</div>
+  </div>
+  <div class="card">
+    <h3>慣用句 <span class="dmark">★だいじ</span></h3>
+    <p>2語以上がくっついて、特別な意味を持つ表現だよ。慣用句は<span class="hl">体の部分</span>を使ったものが多いよ。</p>
+    <div class="ex">目にする（見る）／顔が広い（交友関係が広い）／足を運ぶ（その場所へ行く）</div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <h2><span class="no">05</span>クイズ</h2>
+  <p class="sec-lead">★だいじの公式を多めに出して、正解するほどレベルが上がっていくよ。</p>
+  <div class="qbox">
+    <div class="qmeta"><span id="lvText">レベル 1</span><span id="qnText">問題 1</span></div>
+    <p class="qtext" id="qtext">読み込み中…</p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="nextbtn" id="nextbtn" type="button">つぎの問題へ</button>
+    <div class="stats" id="stats">正解 0 / 0</div>
+  </div>
+</section>
+
+</div>
+
+<footer>国語れんしゅう帳 ／ 中学1年</footer>
+
+<script>
+(function(){
+  var LV = {
+    1: [
+      {q:'漢字の共通な部分を何という？', o:['部首','画数','音読み','成り立ち'], a:0, imp:true, e:'漢字の共通な部分は部首だよ。'},
+      {q:'「さんずい」の部首が表す意味は？', o:['水に関係する','木に関係する','火に関係する','人に関係する'], a:0, e:'さんずい（氵）は水に関係するよ。'},
+      {q:'文を小さく区切った単位を何という？', o:['文節','単語','段落','句点'], a:0, imp:true, e:'文節は文を小さく区切った単位。'},
+      {q:'【だいじ】単語の品詞は全部でいくつ？', o:['8つ','5つ','10つ','6つ'], a:0, imp:true, e:'品詞は名詞・動詞・形容詞・形容動詞・副詞・連体詞・接続詞・感動詞の8つ。'},
+      {q:'相手の動作を高めて言う言葉を何という？', o:['尊敬語','謙譲語','丁寧語','常体'], a:0, imp:true, e:'相手を高めるのは尊敬語。'}
+    ],
+    2: [
+      {q:'「きへん」が表す意味は？', o:['木に関係する','水に関係する','人に関係する','手に関係する'], a:0, e:'きへん（木）は木に関係するよ。'},
+      {q:'終止形が「い」で終わる品詞は？', o:['形容詞','形容動詞','動詞','副詞'], a:0, imp:true, e:'形容詞は終止形が「い」で終わる。'},
+      {q:'終止形が「だ」で終わる品詞は？', o:['形容動詞','形容詞','名詞','接続詞'], a:0, imp:true, e:'形容動詞は終止形が「だ」で終わる。'},
+      {q:'自分の動作を低めて言う敬語は？', o:['謙譲語','尊敬語','丁寧語','常体'], a:0, imp:true, e:'自分を低めるのは謙譲語。'},
+      {q:'「目にする」の意味は？', o:['見る','言う','行く','聞く'], a:0, e:'「目にする」は「見る」と同じ意味。'}
+    ],
+    3: [
+      {q:'文章全体で一番いいたいことを何という？', o:['要旨','要点','主題','段落'], a:0, imp:true, e:'文章全体のいいたいことは要旨。'},
+      {q:'段落ごとのいい分をまとめたものは？', o:['要点','要旨','段落','見出し'], a:0, imp:true, e:'各段落のいい分をまとめたものは要点。'},
+      {q:'「〜です・〜ます」はどの敬語？', o:['丁寧語','尊敬語','謙譲語','常体'], a:0, imp:true, e:'「〜です・〜ます」は丁寧語。'},
+      {q:'対義語が正しい組み合わせは？', o:['大きい⇔小さい','大きい⇔大きい','大きい⇔広い','大きい⇔高い'], a:0, e:'大きいの対義語は小さい。'},
+      {q:'説明文で大事な内容が入る場所は？', o:['しかし・つまりの前後','文章の最初だけ','文章の最後だけ','段落の最初だけ'], a:0, e:'「しかし」「つまり」の前後には大事な内容が入るよ。'}
+    ],
+    4: [
+      {q:'物語文で追いかける3つはどれ？', o:['場面・心情・行動','漢字・文法・読解','主語・述語・修飾語','敬語・慣用句・ことわざ'], a:0, imp:true, e:'場面・人物の心情・行動の3つを追いかける。'},
+      {q:'「顔が広い」の意味は？', o:['交友関係が広い','顔が大きい','顔が丸い','声が大きい'], a:0, e:'「顔が広い」は交友関係が広いこと。'},
+      {q:'名詞を修飾する品詞は？', o:['連体詞','副詞','接続詞','感動詞'], a:0, imp:true, e:'連体詞は名詞を修飾する品詞。'},
+      {q:'「行く」の尊敬語は？', o:['いらっしゃる','まいります','行きます','うかがい'], a:0, e:'「行く」の尊敬語は「いらっしゃる」。'},
+      {q:'同音異義語の説明として正しいのは？', o:['読みが同じで意味と漢字がちがう','読みも意味も同じ','読みがちがう','漢字が同じ'], a:0, e:'同音異義語は読みが同じで意味と漢字がちがう言葉。'}
+    ],
+    5: [
+      {q:'「まいります」はどの敬語？', o:['謙譲語','尊敬語','丁寧語','常体'], a:0, imp:true, e:'自分の動作を低めるので謙譲語。'},
+      {q:'類義語の組み合わせは？', o:['おどろく⇔驚く','大きい⇔小さい','遠い⇔近い','暑い⇔寒い'], a:0, imp:true, e:'類義語は似た意味の語。おどろく⇔驚く。'},
+      {q:'字数の数え方で正しいのは？', o:['句読点や記号も1字に数える','句読点は数えない','改行も1字に数える','数字は数えない'], a:0, e:'原稿用紙では句読点や記号も1字に数える。'},
+      {q:'副詞のはたらきは？', o:['動詞や形容詞を修飾する','名詞を修飾する','文と文をつなぐ','気持ちを表す'], a:0, imp:true, e:'副詞は動詞や形容詞（用言）を修飾する。'},
+      {q:'「足を運ぶ」の意味は？', o:['その場所へ行く','足を動かす','走る','立ち止まる'], a:0, e:'「足を運ぶ」は「その場所へ行く」意味。'}
+    ]
+  };
+  var lv = 1, queue = [], cur = null, total = 0, ok = 0, sinceReview = 0;
+  var reviewQ = [];
+  var qtextEl = document.getElementById('qtext');
+  var optsEl = document.getElementById('opts');
+  var fbEl = document.getElementById('fb');
+  var nextEl = document.getElementById('nextbtn');
+  var statsEl = document.getElementById('stats');
+  var lvEl = document.getElementById('lvText');
+  var qnEl = document.getElementById('qnText');
+
+  function refill(){
+    var pool = LV[lv].slice();
+    while(pool.length){ queue.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+  }
+  function pick(){
+    if(!queue.length) refill();
+    cur = queue.shift();
+    sinceReview++;
+    if(reviewQ.length && sinceReview >= 3){ cur = reviewQ.shift(); sinceReview = 0; }
+    render();
+  }
+  function render(){
+    lvEl.textContent = 'レベル ' + lv;
+    qnEl.textContent = '問題 ' + (total + 1);
+    qtextEl.innerHTML = (cur.imp ? '<span class="dmark">★ だいじ</span> ' : '') + cur.q;
+    optsEl.innerHTML = '';
+    cur.o.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = t;
+      b.addEventListener('click', function(){ answer(i, b); });
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.className = 'nextbtn';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  function answer(i, btn){
+    var correct = (i === cur.a);
+    var buttons = optsEl.querySelectorAll('.opt');
+    buttons.forEach(function(b){ b.disabled = true; });
+    buttons[cur.a].classList.add('correct');
+    if(!correct) btn.classList.add('wrong');
+    fbEl.className = 'fb show ' + (correct ? 'ok' : 'ng');
+    fbEl.innerHTML = '<b>' + (correct ? 'せいかい！' : 'おしい！') + '</b> ' + cur.e;
+    total++;
+    if(correct){ ok++; lv = Math.min(5, lv + 1); }
+    else { reviewQ.push(cur); }
+    nextEl.className = 'nextbtn show';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  nextEl.addEventListener('click', function(){ pick(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 20, behavior:'smooth'}); });
+
+  refill();
+  pick();
+})();
+</script>
+</body>
+</html>

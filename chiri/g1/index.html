@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>地理れんしゅう帳 中1 〜世界のすがたと日本のすがた〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F3EDE1; --ink:#26252B; --muted:#6B6870; --line:#E4DCCD;
+  --accent:#7A8B3A; --accent-ink:#5A682A; --accent-soft:#E9EDD6;
+  --bad:#C24E37; --bad-soft:#F8E2DA; --marker:#F6D873;
+  --radius:14px;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --num:"Atkinson Hyperlegible","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 34px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-family:var(--num);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,6.5vw,38px);line-height:1.3;margin:6px 0 4px;font-weight:700}
+h1 .mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.hero-num{font-family:var(--num);font-weight:700;font-size:clamp(34px,9.5vw,56px);line-height:1.15;color:var(--accent);margin:16px 0 0}
+.hero-cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(250,246,238,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:18px -18px 0;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.sub::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+nav.sub a:hover{border-color:var(--accent);color:var(--accent-ink)}
+section.block{padding:32px 0 8px;scroll-margin-top:60px}
+h2{font-size:23px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--num);color:var(--accent);font-size:18px}
+.sec-lead{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmark{font-size:12px;font-weight:700;color:#8A5B00;background:var(--marker);border-radius:99px;padding:2px 10px}
+.formula{font-family:var(--num);font-weight:700;font-size:19px;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:10px;padding:10px 14px;margin:10px 0}
+.hl{background:linear-gradient(transparent 60%,var(--marker) 60%);font-weight:700}
+.ex{font-size:15px;color:var(--muted);background:var(--paper-2);border-radius:10px;padding:9px 13px;margin-top:10px}
+.ex b{color:var(--ink)}
+ul.cond{list-style:none;margin:10px 0 0;padding:0}
+ul.cond li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+ul.cond li:first-child{border-top:none}
+ul.cond .tag{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--num);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+ul.cond .d{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.qbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:16px;margin-bottom:10px;transition:all .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt.correct{border-color:#2E8B57;background:#E7F4EC;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E7F4EC;border:1.5px solid #2E8B57}
+.fb.ng{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nextbtn{margin-top:14px;width:100%;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:14px;font-size:16px;display:none}
+.nextbtn.show{display:block}
+.stats{font-family:var(--num);color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+footer{padding:30px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">chiri ・ 中学1年</div>
+    <h1><span class="mk">地理</span>れんしゅう帳</h1>
+    <p class="lead">世界のすがたと日本のすがた。地図とグラフの読み取りが大事だよ。</p>
+    <div class="hero-num">6・3</div>
+    <p class="hero-cap">＝ 六大陸・三大洋</p>
+  </div>
+</header>
+
+<nav class="sub">
+  <a href="#world">世界のすがた</a>
+  <a href="#climate">世界の気候</a>
+  <a href="#life">世界の人々と環境</a>
+  <a href="#japan">日本のすがた</a>
+  <a href="#quiz">クイズ</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="world">
+  <h2><span class="no">01</span>世界のすがた</h2>
+  <p class="sec-lead">六大陸と三大洋、緯度・経度と時差。地図のきほんだよ。</p>
+  <div class="card">
+    <h3>六大陸と三大洋 <span class="dmark">★だいじ</span></h3>
+    <p>大きな陸は <span class="hl">ユーラシア・アフリカ・北アメリカ・南アメリカ・南極・オーストラリア</span>の六大陸。
+    大きな海は <span class="hl">太平洋・大西洋・インド洋</span>の三大洋だよ。</p>
+    <div class="ex">面積の大きい順：ユーラシア＞アフリカ＞北アメリカ＞南アメリカ＞南極＞オーストラリア</div>
+  </div>
+  <div class="card">
+    <h3>緯度と経度 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">緯度</span>は赤道を０°として南北に90°ずつ、<span class="hl">経度</span>は経度０°（本初子午線）から東・西に180°ずつ。
+    日本は<b>北糸20〜46°・東経122〜154°</b>ぐらいに入っているよ。</p>
+    <div class="ex">緯度が高いほど寒く、低いほど暑くなるのが気候のきほん</div>
+  </div>
+  <div class="card">
+    <h3>時差 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">時差 ＝ 経度の差 ÷ 15°</div>
+    <p>地球は24時間で360°自転するので、15°で1時間の差が生まれるよ。
+    <span class="hl">東にある国のほうが時刻が進んでいる</span>ことも覚えておこう。</p>
+    <div class="ex">例：東経135°の日本と東経15°の国 → 経度差120°÷15＝8時間（日本のほうが8時間早い）</div>
+  </div>
+</section>
+
+<section class="block" id="climate">
+  <h2><span class="no">02</span>世界の気候</h2>
+  <p class="sec-lead">気候帯と季節風。テストでよく出るところだよ。</p>
+  <div class="card">
+    <h3>5つの気候帯 <span class="dmark">★だいじ</span></h3>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>熱帯</b><span class="d">一年中暑い。熱帯雨林気候とサバナ気候</span></div></li>
+      <li><span class="tag">2</span><div><b>乾燥帯</b><span class="d">雨がとても少ない。砂漠気候と草原気候</span></div></li>
+      <li><span class="tag">3</span><div><b>温帯</b><span class="d">四季がある。地中海性気候・温暖湿潤気候・西岸海洋性気候</span></div></li>
+      <li><span class="tag">4</span><div><b>冷帯（亜寒帯）</b><span class="d">冬が長く寒い。針葉樹林（タイガ）が広がる</span></div></li>
+      <li><span class="tag">5</span><div><b>寒帯</b><span class="d">一年中寒い。ツンドラ気候と氷雪気候</span></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>季節風（モンスーン） <span class="dmark">★だいじ</span></h3>
+    <p>季節によって向きが変わる風を<span class="hl">季節風</span>という。
+    夏は海から陸へ（しめった風）、冬は陸から海へ（かわいた風）ふくよ。</p>
+    <div class="ex">例：東アジアの夏は南東の季節風がしめった風を運び、大雨の原因にもなる</div>
+  </div>
+</section>
+
+<section class="block" id="life">
+  <h2><span class="no">03</span>世界の人々と環境</h2>
+  <p class="sec-lead">宗教・言語・人口。グラフを読む問題がよく出るよ。</p>
+  <div class="card">
+    <h3>三大宗教 <span class="dmark">★だいじ</span></h3>
+    <p>世界には <span class="hl">キリスト教・イスラム教・仏教</span>の三大宗教があるよ。
+    言語も国によってちがう（英語・中国語・スペイン語などがよく使われる）。</p>
+    <div class="ex">例：イスラム教では豚肉を食べないなど、宗教に合わせた生活のきまりがある</div>
+  </div>
+  <div class="card">
+    <h3>人口分布と人口問題</h3>
+    <p>人口は<span class="hl">アジア</span>がいちばん多いよ。国によって「人口爆発」や「少子高齢化」の問題がある。</p>
+    <div class="formula">人口密度 ＝ 人口 ÷ 面積</div>
+    <div class="ex">例：人口が多い国：インド・中国・アメリカ など</div>
+  </div>
+</section>
+
+<section class="block" id="japan">
+  <h2><span class="no">04</span>日本のすがた</h2>
+  <p class="sec-lead">日本の位置と国土、人口、地域区分だよ。</p>
+  <div class="card">
+    <h3>日本の位置と国土 <span class="dmark">★だいじ</span></h3>
+    <p>日本は<span class="hl">ユーラシア大陸の東</span>にある島国。
+    北東から <b>北海道・本州・四国・九州</b> の4つの大きな島と、たくさんの小さな島からできているよ。</p>
+    <div class="ex">国土面積は約38万km²。日本の標準時は東経135°</div>
+  </div>
+  <div class="card">
+    <h3>日本の人口と少子高齢化 <span class="dmark">★だいじ</span></h3>
+    <p>日本の人口は約1億2000万人。<span class="hl">少子高齢化</span>が進んでいて、
+    子どもの減少とお年寄りの増加が同時に起きているよ。</p>
+    <div class="ex">合計特殊出生率：1人の女性が一生に生む子どもの平均数。2.07を下回ると人口は減っていく</div>
+  </div>
+  <div class="card">
+    <h3>標準時と時差</h3>
+    <p>日本は<span class="hl">東経135°</span>を標準時として、時刻を決めているよ。</p>
+    <div class="ex">例：時差は「経度の差÷15°」で計算する</div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <h2><span class="no">05</span>クイズ</h2>
+  <p class="sec-lead">★だいじの公式を多めに出して、正解するほどレベルが上がっていくよ。</p>
+  <div class="qbox">
+    <div class="qmeta"><span id="lvText">レベル 1</span><span id="qnText">問題 1</span></div>
+    <p class="qtext" id="qtext">読み込み中…</p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="nextbtn" id="nextbtn" type="button">つぎの問題へ</button>
+    <div class="stats" id="stats">正解 0 / 0</div>
+  </div>
+</section>
+
+</div>
+
+<footer>地理れんしゅう帳 ／ 中学1年</footer>
+
+<script>
+(function(){
+  var LV = {
+    1: [
+      {q:'【だいじ】緯度の基準になる線は？', o:['赤道','経度０°','北極','日付変更線'], a:0, imp:true, e:'緯度は赤道を０°として南北に測るよ。'},
+      {q:'【だいじ】三大洋はどれ？', o:['太平洋・大西洋・インド洋','太平洋・日本海・大西洋','インド洋・地中海・大西洋','北海・大西洋・太平洋'], a:0, imp:true, e:'三大洋は太平洋・大西洋・インド洋。'},
+      {q:'日本はどこにある？', o:['アジア東の場合','ヨーロッパ','アフリカ','アメリカ'], a:0, imp:true, e:'日本はユーラシア大陸の東にある島国。'},
+      {q:'日本の4つの大きな島はどれ？', o:['北海道・本州・四国・九州','北海道・東本州・四国・九州','本州・四国・九州・琉球','北海道・本州・粟島・九州'], a:0, imp:true, e:'北海道・本州・四国・九州の4つ。'},
+      {q:'三大宗教はどれ？', o:['キリスト教・イスラム教・仏教','神道・キリスト教・仏教','イスラム教・ヒンドゥー教・仏教','キリスト教・神道・シク教'], a:0, imp:true, e:'三大宗教はキリスト教・イスラム教・仏教。'}
+    ],
+    2: [
+      {q:'【だいじ】時差を求める式は？', o:['経度差 ÷ 15°','経度差 × 15°','経度差 ÷ 24','経度差 × 24'], a:0, imp:true, e:'時差＝経度差÷15°だよ。'},
+      {q:'年中あつい気候帯は？', o:['熱帯','温帯','冷帯','寒帯'], a:0, e:'熱帯は一年中あつい気候帯。'},
+      {q:'砂漠がある気候帯は？', o:['乾燥帯','熱帯','温帯','冷帯'], a:0, e:'乾燥帯は雨が少なく、砂漠と草原に分かれる。'},
+      {q:'日本の標準時の経度は？', o:['東経135°','東経120°','西経135°','経度0°'], a:0, imp:true, e:'日本は東経135°を標準時としている。'},
+      {q:'夏に海から陸へふく風は？', o:['季節風','偏西風','貿易風','極風'], a:0, imp:true, e:'季節によって向きが変わる風を季節風という。'}
+    ],
+    3: [
+      {q:'経度差が60°のとき、時差は？', o:['4時間','60時間','15時間','1時間'], a:0, imp:true, e:'60÷15＝4時間だよ。'},
+      {q:'針葉樹林（タイガ）が広がるのは？', o:['冷帯（亜寒帯）','熱帯','乾燥帯','寒帯'], a:0, imp:true, e:'冷帯にタイガが広がるよ。'},
+      {q:'人口がいちばん多いのはどの大陸・地域？', o:['アジア','ヨーロッパ','アフリカ','北アメリカ'], a:0, imp:true, e:'アジアの人口がいちばん多い。'},
+      {q:'「地中海性気候」はどの気候帯？', o:['温帯','熱帯','冷帯','寒帯'], a:0, imp:true, e:'地中海性気候は温帯の一種。'},
+      {q:'日本の人口は约どのくらい？', o:['約1億2000万人','約1億人','約5000万人','約1億5000万人'], a:0, imp:true, e:'日本の人口は約1億2000万人。'}
+    ],
+    4: [
+      {q:'「少子高齢化」とはどういうこと？', o:['子どもが減ってお年寄りが増える','子どもが増える','お年寄りが減る','人口が2倍になる'], a:0, imp:true, e:'子どもが減って高齢者が増えることを少子高齢化という。'},
+      {q:'人口密度を求める式は？', o:['人口 ÷ 面積','面積 ÷ 人口','人口 × 面積','人口 ＋ 面積'], a:0, imp:true, e:'人口密度＝人口÷面積。'},
+      {q:'合計特殊出生率が2.07より低いとき、どうなる？', o:['人口が減っていく','人口が増える','人口は変わらない','死亡率も減る'], a:0, imp:true, e:'2.07を下回ると人口は減っていく。'},
+      {q:'経度差が180°のとき、時差は？', o:['12時間','180時間','24時間','3時間'], a:0, imp:true, e:'180÷15＝12時間。'},
+      {q:'西にある国は時計がどうなる？', o:['遅れている','進んでいる','同じ','決められない'], a:0, imp:true, e:'西へ行くほど時刻は遅れていく。'}
+    ],
+    5: [
+      {q:'緯度が高いほど気候は？', o:['寒くなる','暑くなる','変わらない','雨が多くなる'], a:0, imp:true, e:'緯度が高いほど寒くなるよ。'},
+      {q:'六大陸にあてはまらないのは？', o:['グリーンランド','ユーラシア','アフリカ','南極'], a:0, imp:true, e:'グリーンランドは大陸ではなく島。'},
+      {q:'温暖湿潤気候にあるのは？', o:['日本','サハラ砂漠','南極','ンビリ気候'], a:0, imp:true, e:'日本の多くは温暖湿潤気候に当てはまる。'},
+      {q:'ツンドラ気候があるのは？', o:['寒帯','熱帯','温帯','乾燥帯'], a:0, imp:true, e:'ツンドラは寒帯の一種。'},
+      {q:'表草帯について正しいのは？', o:['草丈が低い植物が生育する','高木が育つ','植物が育たない','雨が多い'], a:0, e:'草原気候では草丈の低い植物が育つ。'}
+    ]
+  };
+  var lv = 1, queue = [], cur = null, total = 0, ok = 0, sinceReview = 0;
+  var reviewQ = [];
+  var qtextEl = document.getElementById('qtext');
+  var optsEl = document.getElementById('opts');
+  var fbEl = document.getElementById('fb');
+  var nextEl = document.getElementById('nextbtn');
+  var statsEl = document.getElementById('stats');
+  var lvEl = document.getElementById('lvText');
+  var qnEl = document.getElementById('qnText');
+
+  function refill(){
+    var pool = LV[lv].slice();
+    while(pool.length){ queue.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+  }
+  function pick(){
+    if(!queue.length) refill();
+    cur = queue.shift();
+    sinceReview++;
+    if(reviewQ.length && sinceReview >= 3){ cur = reviewQ.shift(); sinceReview = 0; }
+    render();
+  }
+  function render(){
+    lvEl.textContent = 'レベル ' + lv;
+    qnEl.textContent = '問題 ' + (total + 1);
+    qtextEl.innerHTML = (cur.imp ? '<span class="dmark">★ だいじ</span> ' : '') + cur.q;
+    optsEl.innerHTML = '';
+    cur.o.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = t;
+      b.addEventListener('click', function(){ answer(i, b); });
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.className = 'nextbtn';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  function answer(i, btn){
+    var correct = (i === cur.a);
+    var buttons = optsEl.querySelectorAll('.opt');
+    buttons.forEach(function(b){ b.disabled = true; });
+    buttons[cur.a].classList.add('correct');
+    if(!correct) btn.classList.add('wrong');
+    fbEl.className = 'fb show ' + (correct ? 'ok' : 'ng');
+    fbEl.innerHTML = '<b>' + (correct ? 'せいかい！' : 'おしい！') + '</b> ' + cur.e;
+    total++;
+    if(correct){ ok++; lv = Math.min(5, lv + 1); }
+    else { reviewQ.push(cur); }
+    nextEl.className = 'nextbtn show';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  nextEl.addEventListener('click', function(){ pick(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 20, behavior:'smooth'}); });
+
+  refill();
+  pick();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>図形れんしゅう帳 中1 〜平面図形と空間図形〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F3EDE1; --ink:#26252B; --muted:#6B6870; --line:#E4DCCD;
+  --accent:#2F6FB0; --accent-ink:#1E4F82; --accent-soft:#DCE8F4;
+  --bad:#C24E37; --bad-soft:#F8E2DA; --marker:#F6D873;
+  --radius:14px;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --num:"Atkinson Hyperlegible","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 34px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-family:var(--num);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,6.5vw,38px);line-height:1.3;margin:6px 0 4px;font-weight:700}
+h1 .mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.hero-num{font-family:var(--num);font-weight:700;font-size:clamp(44px,13vw,78px);line-height:1.1;color:var(--accent);margin:16px 0 0}
+.hero-cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(250,246,238,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:18px -18px 0;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.sub::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+nav.sub a:hover{border-color:var(--accent);color:var(--accent-ink)}
+section.block{padding:32px 0 8px;scroll-margin-top:60px}
+h2{font-size:23px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--num);color:var(--accent);font-size:18px}
+.sec-lead{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmark{font-size:12px;font-weight:700;color:#8A5B00;background:var(--marker);border-radius:99px;padding:2px 10px}
+.formula{font-family:var(--num);font-weight:700;font-size:20px;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:10px;padding:10px 14px;margin:10px 0}
+.hl{background:linear-gradient(transparent 60%,var(--marker) 60%);font-weight:700}
+.ex{font-size:15px;color:var(--muted);background:var(--paper-2);border-radius:10px;padding:9px 13px;margin-top:10px}
+.ex b{color:var(--ink)}
+ul.cond{list-style:none;margin:10px 0 0;padding:0}
+ul.cond li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+ul.cond li:first-child{border-top:none}
+ul.cond .tag{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--num);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+ul.cond .d{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.qbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:16px;margin-bottom:10px;transition:all .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt.correct{border-color:#2E8B57;background:#E7F4EC;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E7F4EC;border:1.5px solid #2E8B57}
+.fb.ng{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nextbtn{margin-top:14px;width:100%;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:14px;font-size:16px;display:none}
+.nextbtn.show{display:block}
+.stats{font-family:var(--num);color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+footer{padding:30px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">sugaku ・ 中学1年</div>
+    <h1><span class="mk">図形</span>れんしゅう帳</h1>
+    <p class="lead">平面図形と空間図形。おぼえる → クイズで確かめる。</p>
+    <div class="hero-num">2πr</div>
+    <p class="hero-cap">＝ 円周の公式</p>
+  </div>
+</header>
+
+<nav class="sub">
+  <a href="#move">図形の移動</a>
+  <a href="#draw">作図</a>
+  <a href="#arc">円とおうぎ形</a>
+  <a href="#solid">空間図形</a>
+  <a href="#quiz">クイズ</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="move">
+  <h2><span class="no">01</span>図形の移動</h2>
+  <p class="sec-lead">図形をずらす・まわす・うら返す。期末でよく出る3つの移動だよ。</p>
+  <div class="card">
+    <h3>平行移動 <span class="dmark">★だいじ</span></h3>
+    <p>図形を<span class="hl">同じ向きのまま</span>ずらす移動。対応する点を結んだ線は、すべて<span class="hl">平行で長さが等しい</span>。</p>
+    <div class="ex">例：点Aが点A′に移ったとき、AA′＝BB′＝CC′ で、AA′∥BB′∥CC′ になるよ。</div>
+  </div>
+  <div class="card">
+    <h3>回転移動 <span class="dmark">★だいじ</span></h3>
+    <p>1つの点を中心にして、決まった角だけまわす移動。回転の中心から対応する点までの<span class="hl">長さは等しい</span>。</p>
+    <div class="formula">OA ＝ OA′</div>
+    <div class="ex">例：点Oを中心に90°回転 → ∠AOA′＝90° になる。</div>
+  </div>
+  <div class="card">
+    <h3>対称移動 <span class="dmark">★だいじ</span></h3>
+    <p>1本の直線を折り目にして、うら返す移動。対応する点を結んだ線は、折り目の直線と<span class="hl">垂直に交わる</span>。</p>
+    <div class="ex">例：折り目をℓとすると、AA′⊥ℓ で、ℓは AA′ のちょうど真ん中を通る。</div>
+  </div>
+</section>
+
+<section class="block" id="draw">
+  <h2><span class="no">02</span>作図のきほん</h2>
+  <p class="sec-lead">コンパスと定規だけを使って、正しく描くのがポイントだよ。</p>
+  <div class="card">
+    <h3>垂直二等分線 <span class="dmark">★だいじ</span></h3>
+    <p>線分ABの<span class="hl">真ん中</span>を通り、ABに<span class="hl">垂直</span>な直線。</p>
+    <div class="ex">作図：AとBをそれぞれ中心にして、同じ半径の円をかき、2つの交点を結ぶ。</div>
+  </div>
+  <div class="card">
+    <h3>角の二等分線 <span class="dmark">★だいじ</span></h3>
+    <p>1つの角を<span class="hl">ちょうど半分に分ける</span>直線。</p>
+    <div class="ex">作図：角の頂点を中心に円をかき、その2つの交点から同じ半径の円をかいて、交点と頂点を結ぶ。</div>
+  </div>
+  <div class="card">
+    <h3>垂線</h3>
+    <p>ある直線に<span class="hl">垂直に交わる</span>直線をひくこと。点Pから直線ℓへの垂線は、ℓまでの最短の線になるよ。</p>
+  </div>
+</section>
+
+<section class="block" id="arc">
+  <h2><span class="no">03</span>円とおうぎ形</h2>
+  <p class="sec-lead">円とおうぎ形は面積と弧の長さ。計算問題でよく出るところだよ。</p>
+  <div class="card">
+    <h3>円の円周・面積 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">円周 ＝ 2πr</div>
+    <div class="formula">面積 ＝ πr²</div>
+    <div class="ex">例：半径5cmの円 → 円周 2π×5＝10πcm、面積 π×5²＝25πcm²</div>
+  </div>
+  <div class="card">
+    <h3>おうぎ形の弧の長さ <span class="dmark">★だいじ</span></h3>
+    <div class="formula">ℓ ＝ 2πr × (a/360)</div>
+    <p>中心角 a の割合だけ、円周の長さを使うよ。</p>
+    <div class="ex">例：半径6cm・中心角60° → 2π×6×(60/360)＝2πcm</div>
+  </div>
+  <div class="card">
+    <h3>おうぎ形の面積 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">S ＝ πr² × (a/360)</div>
+    <div class="ex">例：半径6cm・中心角60° → π×6²×(60/360)＝6πcm²</div>
+  </div>
+</section>
+
+<section class="block" id="solid">
+  <h2><span class="no">04</span>空間図形</h2>
+  <p class="sec-lead">立体のかたち・表面積・体積。公式をおぼえるのが近道だよ。</p>
+  <div class="card">
+    <h3>立体の種類</h3>
+    <p><span class="hl">角柱・円柱</span>、<span class="hl">角錐</span>、<span class="hl">円錐</span>、球。面の数と辺・頂点の数も聞かれるよ。</p>
+  </div>
+  <div class="card">
+    <h3>柱と錐の体積 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">柱：V ＝ S × h</div>
+    <div class="formula">錐：V ＝ S × h × 1/3</div>
+    <p>錐は、同じ底面・高さの柱の<span class="hl">ちょうど 1/3</span>になるよ。</p>
+    <div class="ex">例：半径3cm・高さ10cmの円柱 → π×3²×10＝90πcm³</div>
+  </div>
+  <div class="card">
+    <h3>球の表面積と体積 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">表面積 ＝ 4πr²</div>
+    <div class="formula">体積 ＝ 4/3 πr³</div>
+    <div class="ex">例：半径3cmの球 → 表面積 4π×9＝36πcm²、体積 4/3π×27＝36πcm³</div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <h2><span class="no">05</span>クイズ</h2>
+  <p class="sec-lead">★だいじの公式を多めに出して、正解するほどレベルが上がっていくよ。</p>
+  <div class="qbox">
+    <div class="qmeta"><span id="lvText">レベル 1</span><span id="qnText">問題 1</span></div>
+    <p class="qtext" id="qtext">読み込み中…</p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="nextbtn" id="nextbtn" type="button">つぎの問題へ</button>
+    <div class="stats" id="stats">正解 0 / 0</div>
+  </div>
+</section>
+
+</div>
+
+<footer>図形れんしゅう帳 ／ 中学1年</footer>
+
+<script>
+(function(){
+  var LV = {
+    1: [
+      {q:'平行移動って、どんな移動？', o:['同じ向きのまま、ずらす移動','まわす移動','うら返す移動','大きくする移動'], a:0, imp:true, e:'平行移動は同じ向きのまま、ずらす移動だよ。'},
+      {q:'回転移動で、回転の中心から対応する点までの長さは？', o:['等しい','2倍になる','半分になる','直角になる'], a:0, imp:true, e:'中心から対応する点までの距離は等しい。'},
+      {q:'対称移動で、折り目の直線は、対応する点を結ぶ線とどうなる？', o:['垂直に交わる','平行になる','45°で交わる','交わらない'], a:0, e:'対応する点を結ぶ線は折り目と垂直に交わる。'},
+      {q:'【公式】円の円周を求める式は？', o:['2πr','πr','2πr²','4πr²'], a:0, imp:true, e:'円周は2πr（半径rの円の1まわりの長さ）。'},
+      {q:'【公式】円の面積を求める式は？', o:['πr²','2πr','4πr²','πr'], a:0, imp:true, e:'円の面積は πr² だよ。'}
+    ],
+    2: [
+      {q:'半径5cmの円の円周は？', o:['10πcm','5πcm','25πcm','20πcm'], a:0, e:'2π×5＝10πcm。'},
+      {q:'半径5cmの円の面積は？', o:['25πcm²','10πcm²','5πcm²','50πcm²'], a:0, e:'π×5²＝25πcm²。'},
+      {q:'線分ABの垂直二等分線は、ABのどこを通る？', o:['真ん中','端','延長の外','どこも通らない'], a:0, imp:true, e:'垂直二等分線はABの真ん中を通り、ABに垂直。'},
+      {q:'角の二等分線は、何をする線？', o:['角を2つに等しく分ける','角を直角にする','角を2倍にする','辺を二等分する'], a:0, imp:true, e:'角の二等分線は、角をちょうど半分に分ける。'},
+      {q:'【公式】おうぎ形の弧の長さの式は？', o:['2πr×(a/360)','πr×(a/360)','πr²×(a/360)','2πr'], a:0, imp:true, e:'弧の長さは2πr×(a/360)。'}
+    ],
+    3: [
+      {q:'半径6cm・中心角60°のおうぎ形の弧の長さは？', o:['2πcm','3πcm','6πcm','πcm'], a:0, e:'2π×6×(60/360)＝2πcm。'},
+      {q:'半径6cm・中心角60°のおうぎ形の面積は？', o:['6πcm²','12πcm²','3πcm²','36πcm²'], a:0, e:'π×6²×(60/360)＝6πcm²。'},
+      {q:'円柱の体積を求める式は？', o:['S×h','S×h×(1/3)','4πr²','2πr×h'], a:0, imp:true, e:'柱の体積は、底面の面積S×高さh。'},
+      {q:'同じ底面・高さのとき、錐の体積は柱の何倍？', o:['1/3','1/2','2倍','同じ'], a:0, imp:true, e:'錐は柱のちょうど1/3だよ。'},
+      {q:'【公式】球の表面積を求める式は？', o:['4πr²','2πr²','πr²','4/3πr³'], a:0, imp:true, e:'球の表面積は4πr²。'}
+    ],
+    4: [
+      {q:'半径3cm・高さ10cmの円柱の体積は？', o:['90πcm³','30πcm³','60πcm³','9πcm³'], a:0, e:'π×3²×10＝90πcm³。'},
+      {q:'半径3cmの球の表面積は？', o:['36πcm²','12πcm²','9πcm²','72πcm²'], a:0, e:'4π×3²＝36πcm²。'},
+      {q:'半径3cmの球の体積は？', o:['36πcm³','27πcm³','12πcm³','108πcm³'], a:0, e:'4/3π×3³＝36πcm³。'},
+      {q:'【公式】球の体積を求める式は？', o:['4/3πr³','4πr²','4πr³','3/4πr³'], a:0, imp:true, e:'球の体積は4/3πr³。'},
+      {q:'中心角90°のおうぎ形は、円のどれくらいの割合？', o:['1/4','1/2','1/6','1/8'], a:0, e:'90/360＝1/4 だよ。'}
+    ],
+    5: [
+      {q:'平行移動で、対応する点を結んだ線はどうなる？', o:['すべて平行で長さが等しい','すべて1つの点で交わる','長さがすべてちがう','バラバラの向きになる'], a:0, imp:true, e:'平行移動の対応点を結ぶ線は、平行で長さが等しい。'},
+      {q:'対称移動で、折り目の直線は、対応する点を結ぶ線のどこを通る？', o:['真ん中','端','外側','交わらない'], a:0, e:'折り目は対応する点を結ぶ線の真ん中を通り、垂直に交わる。'},
+      {q:'【公式】おうぎ形の面積の式は？', o:['πr²×(a/360)','2πr×(a/360)','πr×(a/360)','πr²'], a:0, imp:true, e:'おうぎ形の面積はπr²×(a/360)。'},
+      {q:'【公式】円周の式 2πr の r は何を表す？', o:['半径','直径','円周','弧の長さ'], a:0, imp:true, e:'r は半径のことだよ。'},
+      {q:'中心角60°のおうぎ形は、円のどれくらいの割合？', o:['1/6','1/4','1/2','1/3'], a:0, e:'60/360＝1/6 だよ。'}
+    ]
+  };
+  var lv = 1, queue = [], cur = null, total = 0, ok = 0, sinceReview = 0;
+  var reviewQ = [];
+  var qtextEl = document.getElementById('qtext');
+  var optsEl = document.getElementById('opts');
+  var fbEl = document.getElementById('fb');
+  var nextEl = document.getElementById('nextbtn');
+  var statsEl = document.getElementById('stats');
+  var lvEl = document.getElementById('lvText');
+  var qnEl = document.getElementById('qnText');
+
+  function refill(){
+    var pool = LV[lv].slice();
+    while(pool.length){ queue.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+  }
+  function pick(){
+    if(!queue.length) refill();
+    cur = queue.shift();
+    sinceReview++;
+    if(reviewQ.length && sinceReview >= 3){ cur = reviewQ.shift(); sinceReview = 0; }
+    render();
+  }
+  function render(){
+    lvEl.textContent = 'レベル ' + lv;
+    qnEl.textContent = '問題 ' + (total + 1);
+    qtextEl.innerHTML = (cur.imp ? '<span class="dmark">★ だいじ</span> ' : '') + cur.q;
+    optsEl.innerHTML = '';
+    cur.o.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = t;
+      b.addEventListener('click', function(){ answer(i, b); });
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.className = 'nextbtn';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  function answer(i, btn){
+    var correct = (i === cur.a);
+    var buttons = optsEl.querySelectorAll('.opt');
+    buttons.forEach(function(b){ b.disabled = true; });
+    buttons[cur.a].classList.add('correct');
+    if(!correct) btn.classList.add('wrong');
+    fbEl.className = 'fb show ' + (correct ? 'ok' : 'ng');
+    fbEl.innerHTML = '<b>' + (correct ? 'せいかい！' : 'おしい！') + '</b> ' + cur.e;
+    total++;
+    if(correct){ ok++; lv = Math.min(5, lv + 1); }
+    else { reviewQ.push(cur); }
+    nextEl.className = 'nextbtn show';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  nextEl.addEventListener('click', function(){ pick(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 20, behavior:'smooth'}); });
+
+  refill();
+  pick();
+})();
+</script>
+</body>
+</html>

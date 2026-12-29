@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>理科れんしゅう帳 中1 〜身近な生物・物質・光と音・力〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F3EDE1; --ink:#26252B; --muted:#6B6870; --line:#E4DCCD;
+  --accent:#0F7B6C; --accent-ink:#0A5A4E; --accent-soft:#D6EBE5;
+  --bad:#C24E37; --bad-soft:#F8E2DA; --marker:#F6D873;
+  --radius:14px;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --num:"Atkinson Hyperlegible","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 34px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-family:var(--num);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,6.5vw,38px);line-height:1.3;margin:6px 0 4px;font-weight:700}
+h1 .mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.hero-num{font-family:var(--num);font-weight:700;font-size:clamp(44px,13vw,78px);line-height:1.1;color:var(--accent);margin:16px 0 0}
+.hero-cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(250,246,238,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:18px -18px 0;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.sub::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+nav.sub a:hover{border-color:var(--accent);color:var(--accent-ink)}
+section.block{padding:32px 0 8px;scroll-margin-top:60px}
+h2{font-size:23px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--num);color:var(--accent);font-size:18px}
+.sec-lead{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmark{font-size:12px;font-weight:700;color:#8A5B00;background:var(--marker);border-radius:99px;padding:2px 10px}
+.formula{font-family:var(--num);font-weight:700;font-size:20px;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:10px;padding:10px 14px;margin:10px 0}
+.hl{background:linear-gradient(transparent 60%,var(--marker) 60%);font-weight:700}
+.ex{font-size:15px;color:var(--muted);background:var(--paper-2);border-radius:10px;padding:9px 13px;margin-top:10px}
+.ex b{color:var(--ink)}
+ul.cond{list-style:none;margin:10px 0 0;padding:0}
+ul.cond li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+ul.cond li:first-child{border-top:none}
+ul.cond .tag{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--num);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+ul.cond .d{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.qbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:16px;margin-bottom:10px;transition:all .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt.correct{border-color:#2E8B57;background:#E7F4EC;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E7F4EC;border:1.5px solid #2E8B57}
+.fb.ng{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nextbtn{margin-top:14px;width:100%;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:14px;font-size:16px;display:none}
+.nextbtn.show{display:block}
+.stats{font-family:var(--num);color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+footer{padding:30px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">rika ・ 中学1年</div>
+    <h1><span class="mk">理科</span>れんしゅう帳</h1>
+    <p class="lead">身近な生物・物質・光と音・力。おぼえる → クイズで確かめる。</p>
+    <div class="hero-num">g/cm³</div>
+    <p class="hero-cap">＝ 密度の単位</p>
+  </div>
+</header>
+
+<nav class="sub">
+  <a href="#bio">身近な生物</a>
+  <a href="#matter">物質のすがた</a>
+  <a href="#light">光と音</a>
+  <a href="#force">力</a>
+  <a href="#quiz">クイズ</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="bio">
+  <h2><span class="no">01</span>身近な生物と観察</h2>
+  <p class="sec-lead">ルーペと顕微鏡の使い方、そして植物と動物の分類だよ。</p>
+  <div class="card">
+    <h3>ルーペ・顕微鏡の使い方 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">ルーペ</span>は動かさず、自分の目を近づけたり離したりしてピントを合わせる。
+    <span class="hl">顕微鏡</span>はプレパラートを動かすのではなく、調節ねじを回してピントを合わせるよ。</p>
+    <div class="ex">倍率：ルーペ10倍 × 対物レンズ4倍 × 接眼レンズ10倍 ＝ 400倍</div>
+  </div>
+  <div class="card">
+    <h3>植物の分類 <span class="dmark">★だいじ</span></h3>
+    <p>花が咲く（<span class="hl">種子植物</span>）と花が咲かない（<span class="hl">胞子植物</span>）に分かれる。</p>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>被子植物</b><span class="d">胚珠が子房に包まれている（サクラ・アサガオ・トウモロコシ）</span></div></li>
+      <li><span class="tag">2</span><div><b>裸子植物</b><span class="d">胚珠がむき出し（マツ・イチョウ・ソテツ）</span></div></li>
+      <li><span class="tag">3</span><div><b>胞子植物</b><span class="d">シダ植物・コケ植物（花が咲かない）</span></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>動物の分類 <span class="dmark">★だいじ</span></h3>
+    <p>背骨がある<span class="hl">脊椎動物</span>は5つに分かれる。背骨がないものは<span class="hl">無脊椎動物</span>（昆虫・エビ・イカなど）。</p>
+    <div class="ex">魚類→両生類→爬虫類→鳥類→哺乳類（この順に、子育てが「卵」から「乳」に変わっていくよ）</div>
+  </div>
+</section>
+
+<section class="block" id="matter">
+  <h2><span class="no">02</span>物質のすがた</h2>
+  <p class="sec-lead">密度・状態変化・沸点。計算問題でよく出るところだよ。</p>
+  <div class="card">
+    <h3>密度 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">密度 ＝ 質量 ÷ 体積</div>
+    <p>単位は <span class="hl">g/cm³</span>（固体・液体）や <span class="hl">g/L</span>（気体）。密度1g/cm³より大きい物質は水にしずむよ。</p>
+    <div class="ex">例：質量54g・体積20cm³ → 密度 54÷20＝<b>2.7g/cm³</b>（アルミニウム）</div>
+  </div>
+  <div class="card">
+    <h3>状態変化 <span class="dmark">★だいじ</span></h3>
+    <p>固体→液体を<span class="hl">融解</span>（こおりがとける）、液体→気体を<span class="hl">蒸発</span>（水がじょう発する）。
+    逆は凝固・凝縮というよ。</p>
+    <div class="ex">こおるとき → 融点、ふっとうするとき → 沸点。物質ごとに決まっている（水なら0℃と100℃）</div>
+  </div>
+  <div class="card">
+    <h3>状態変化で変わるもの・変わらないもの <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">体積は変わる</span>（水→氷で大きくなる）、<span class="hl">質量は変わらない</span>。</p>
+    <div class="ex">水100gが氷になっても100gのまま。ただし体積は約4%大きくなるよ。</div>
+  </div>
+</section>
+
+<section class="block" id="light">
+  <h2><span class="no">03</span>光と音</h2>
+  <p class="sec-lead">反射・屈折・凸レンズと、音の伝わり方だよ。</p>
+  <div class="card">
+    <h3>光の反射 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">入射角 ＝ 反射角</div>
+    <p>光が面に当たってはね返るとき、入ってくる角と出ていく角は<span class="hl">等しい</span>。
+    これを<span class="hl">反射の法則</span>というよ。（角は面に垂直な線から測る）</p>
+  </div>
+  <div class="card">
+    <h3>光の屈折 <span class="dmark">★だいじ</span></h3>
+    <p>光が空気→水に入るときは<span class="hl">曲がる</span>。
+    水→空気に出るときは、入射角がある大きさをこえると<span class="hl">全反射</span>して外に出られなくなるよ。</p>
+    <div class="ex">空気から水に入るときは、境界面に近づく向きに曲がる</div>
+  </div>
+  <div class="card">
+    <h3>凸レンズと像 <span class="dmark">★だいじ</span></h3>
+    <p>とちゅうから焦点までの距離を<span class="hl">焦点距離</span>という。
+    物体が焦点より外側にあると<span class="hl">実像</span>（上下左右が逆・実際に光が集まる）ができ、
+    焦点の内側にあると<span class="hl">虚像</span>（上下そのまま・大きく見える）ができるよ。</p>
+    <div class="ex">例：太陽はとても遠いので、凸レンズを通すと焦点に小さな点になる</div>
+  </div>
+  <div class="card">
+    <h3>音の伝わり方</h3>
+    <p>音は物体が<span class="hl">振動</span>して伝わる。空気中では約340m/s（1秒に約340m）。
+    <span class="hl">真空では音は伝わらない</span>よ。</p>
+    <div class="ex">花瓶の水と音のピッチ：糸電話も、糸が張っていないと音が伝わらないよね</div>
+  </div>
+</section>
+
+<section class="block" id="force">
+  <h2><span class="no">04</span>力</h2>
+  <p class="sec-lead">力の表し方・ばねののび・圧力。計算問題の土台だよ。</p>
+  <div class="card">
+    <h3>力の表し方 <span class="dmark">★だいじ</span></h3>
+    <p>力は<span class="hl">矢印</span>で表す。矢印の始まりが<span class="hl">作用点</span>、長さが<span class="hl">大きさ</span>、向きが向き本身。
+    単位は<span class="hl">N（ニュートン）</span>で、100gの物体にはたらく重力は約1Nだよ。</p>
+  </div>
+  <div class="card">
+    <h3>ばねののび <span class="dmark">★だいじ</span></h3>
+    <div class="formula">ばねいっぱいのび ＝ かけた力に比例</div>
+    <p>かける力が2倍ならのびも2倍、3倍なら3倍（<span class="hl">フックの法則</span>）。
+    ただし<span class="hl">限界</span>をこえるとのびは比例しなくなるよ。</p>
+    <div class="ex">例：0.5Nで2cmのびるSばね → 1.5Nなら 2×(1.5÷0.5)＝<b>6cm</b></div>
+  </div>
+  <div class="card">
+    <h3>圧力 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">圧力(Pa) ＝ 面を押す力(N) ÷ 面积(m²)</div>
+    <div class="ex">例：面积0.02m²に4Nの力 → 4÷0.02＝<b>200Pa</b></div>
+    <p>面積が小さいほど圧力は大きくなる。スキーをはくと雪にめりこまないのは、体重が<span class="hl">広い面積</span>に広がって、圧力が小さくなるからだよ。</p>
+  </div>
+  <div class="card">
+    <h3>水圧・浮力 <span class="dmark">★だいじ</span></h3>
+    <p>水圧は<span class="hl">深いほど大きい</span>。浮力は物体がおしのけた水の重さに等しい（アルキメデスの原理）。</p>
+    <div class="ex">物体にはたらく水圧は、上からが最も小さく、下からが最も大きい</div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <h2><span class="no">05</span>クイズ</h2>
+  <p class="sec-lead">★だいじの公式を多めに出して、正解するほどレベルが上がっていくよ。</p>
+  <div class="qbox">
+    <div class="qmeta"><span id="lvText">レベル 1</span><span id="qnText">問題 1</span></div>
+    <p class="qtext" id="qtext">読み込み中…</p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="nextbtn" id="nextbtn" type="button">つぎの問題へ</button>
+    <div class="stats" id="stats">正解 0 / 0</div>
+  </div>
+</section>
+
+</div>
+
+<footer>理科れんしゅう帳 ／ 中学1年</footer>
+
+<script>
+(function(){
+  var LV = {
+    1: [
+      {q:'葉の表皮を拡大して見るとき使う器具は？', o:['顕微鏡','ルーペ','体温計','方位磁針'], a:0, e:'葉の表皮のような小さなものは顕微鏡で見るよ。'},
+      {q:'花が咲かない植物を何という？', o:['胞子植物','被子植物','裸子植物','種子植物'], a:0, e:'シダ植物・コケ植物は花が咲かない胞子植物。'},
+      {q:'背骨がある動物を何という？', o:['脊椎動物','無脊椎動物','節肢動物','両生類'], a:0, e:'背骨があるものを脊椎動物、ないものは無脊椎動物。'},
+      {q:'【公式】密度を求める式は？', o:['質量 ÷ 体積','体積 ÷ 質量','質量 ＋ 体積','長さ × 長さ'], a:0, imp:true, e:'密度は「質量 ÷ 体積」で求める。'},
+      {q:'密度の単位としてよく使うのは？', o:['g/cm³','cm','Pa','N'], a:0, imp:true, e:'密度は g/cm³（液体・固体）や g/L（気体）。'}
+    ],
+    2: [
+      {q:'マツやイチョウはどのグループ？', o:['裸子植物','被子植物','シダ植物','コケ植物'], a:0, e:'胚珠がむき出しなので裸子植物。'},
+      {q:'質量54g·体積20cm³の物質の密度は？', o:['2.7g/cm³','1.08g/cm³','74g/cm³','0.37g/cm³'], a:0, e:'54÷20＝2.7g/cm³（アルミニウム）。'},
+      {q:'水が氷になるとき、変わらないのは？', o:['質量','体積','温度','密度'], a:0, imp:true, e:'状態変化で質量は変わらず、体積が変わる。'},
+      {q:'【公式】光の反射の法則は？', o:['入射角 ＝ 反射角','入射角 ＋ 反射角 ＝ 90°','入射角 ＝ 屈折角','反射角 ＝ 2×入射角'], a:0, imp:true, e:'入射角と反射角は等しい。'},
+      {q:'音は真空の中ではどうなる？', o:['伝わらない','遠くまで伝わる','こだまになる','大きくなる'], a:0, e:'音は振動なので、空気などの物質がないと伝わらない。'}
+    ],
+    3: [
+      {q:'凸レンズでできる実像の向きは？', o:['上下左右が逆','上下そのまま','左右だけ逆','像はできない'], a:0, e:'実像は上下左右が逆さの像になるよ。'},
+      {q:'物体が凸レンズの焦点の内側にあるときできる像は？', o:['虚像','実像','全く同じ像','像はできない'], a:0, e:'焦点より内側では、上下そのままの虚像ができる。'},
+      {q:'ばねを0.5Nで引くと2cmのびた。1.5Nなら何cm？', o:['6cm','4cm','3cm','8cm'], a:0, e:'のびは力に比例。2×(1.5÷0.5)＝6cm。'},
+      {q:'【公式】圧力を求める式は？', o:['面を押す力 ÷ 面积','面积 ÷ 面を押す力','力 × 距離','質量 × 重力'], a:0, imp:true, e:'圧力(Pa)＝力(N)÷面积(m²)。'},
+      {q:'100gの物体にはたらく重力は約いくら？', o:['1N','10N','100N','0.1N'], a:0, e:'100g ≒ 1N だよ。'}
+    ],
+    4: [
+      {q:'面積0.02m²に4Nの力で押したときの圧力は？', o:['200Pa','0.5Pa','80Pa','8Pa'], a:0, e:'4÷0.02＝200Pa。'},
+      {q:'音の速さは空気中で約？', o:['340m/s','3400m/s','34m/s','3m/s'], a:0, e:'空気中の音は約340m/s。'},
+      {q:'水圧はどうなる？', o:['深いほど大きい','深いほど小さい','どこでも同じ','浮かぶと大きくなる'], a:0, imp:true, e:'水圧は深さに比例して大きくなる。'},
+      {q:'【公式】音の伝わり方を支えるものは？', o:['物体の振動','光の反射','空気の密度','地球の重力'], a:0, imp:true, e:'音は物体の振動によって伝わる。'},
+      {q:'浮力の大きさは何に等しい？', o:['おしのけた水の重さ','物体の体積','物体の質量','水の温度'], a:0, imp:true, e:'浮力は「おしのけた水の重さ」に等しい（アルキメデスの原理）。'}
+    ],
+    5: [
+      {q:'ルーペの倍率10倍·対物10倍·接眼10倍の震微鏡の倍率は？', o:['1000倍','100倍','10倍','10000倍'], a:0, e:'10×10×10＝1000倍。'},
+      {q:'水→氷で体積はどうなる？', o:['大きくなる','小さくなる','変わらない','0になる'], a:0, e:'水はこぢると体積が約4%大きくなる。'},
+      {q:'【公式】状態変化で変わらないものは？', o:['質量','体積','密度','温度'], a:0, imp:true, e:'状態変化で質量は変わりません。'},
+      {q:'【公式】ばねののびは何に比例する？', o:['かけた力','ばねの長さ','物体の质量','温度'], a:0, imp:true, e:'フックの法則：のびはかけた力に比例する。'},
+      {q:'【公式】入射角と反射角の関係は？', o:['等しい','足すと90°','反射角が2倍','等しくない'], a:0, imp:true, e:'入射角＝反射角 だよ。'}
+    ]
+  };
+  var ISSUE = ['q','o','a'];
+  var lv = 1, queue = [], cur = null, total = 0, ok = 0, sinceReview = 0;
+  var reviewQ = [];
+  var qtextEl = document.getElementById('qtext');
+  var optsEl = document.getElementById('opts');
+  var fbEl = document.getElementById('fb');
+  var nextEl = document.getElementById('nextbtn');
+  var statsEl = document.getElementById('stats');
+  var lvEl = document.getElementById('lvText');
+  var qnEl = document.getElementById('qnText');
+
+  function refill(){
+    var pool = LV[lv].slice();
+    while(pool.length){ queue.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+  }
+  function pick(){
+    if(!queue.length) refill();
+    cur = queue.shift();
+    sinceReview++;
+    if(reviewQ.length && sinceReview >= 3){ cur = reviewQ.shift(); sinceReview = 0; }
+    render();
+  }
+  function render(){
+    lvEl.textContent = 'レベル ' + lv;
+    qnEl.textContent = '問題 ' + (total + 1);
+    qtextEl.innerHTML = (cur.imp ? '<span class="dmark">★ だいじ</span> ' : '') + cur.q;
+    optsEl.innerHTML = '';
+    cur.o.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = t;
+      b.addEventListener('click', function(){ answer(i, b); });
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.className = 'nextbtn';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  function answer(i, btn){
+    var correct = (i === cur.a);
+    var buttons = optsEl.querySelectorAll('.opt');
+    buttons.forEach(function(b){ b.disabled = true; });
+    buttons[cur.a].classList.add('correct');
+    if(!correct) btn.classList.add('wrong');
+    fbEl.className = 'fb show ' + (correct ? 'ok' : 'ng');
+    fbEl.innerHTML = '<b>' + (correct ? 'せいかい！' : 'おしい！') + '</b> ' + cur.e;
+    total++;
+    if(correct){ ok++; lv = Math.min(5, lv + 1); }
+    else { reviewQ.push(cur); }
+    nextEl.className = 'nextbtn show';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  nextEl.addEventListener('click', function(){ pick(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 20, behavior:'smooth'}); });
+
+  refill();
+  pick();
+})();
+</script>
+</body>
+</html>

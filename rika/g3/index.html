@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>理科れんしゅう帳 中3 〜運動とエネルギー・生命・イオン・天体〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F3EDE1; --ink:#26252B; --muted:#6B6870; --line:#E4DCCD;
+  --accent:#0F7B6C; --accent-ink:#0A5A4E; --accent-soft:#D6EBE5;
+  --bad:#C24E37; --bad-soft:#F8E2DA; --marker:#F6D873;
+  --radius:14px;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --num:"Atkinson Hyperlegible","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 34px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-family:var(--num);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,6.5vw,38px);line-height:1.3;margin:6px 0 4px;font-weight:700}
+h1 .mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.hero-num{font-family:var(--num);font-weight:700;font-size:clamp(44px,13vw,78px);line-height:1.1;color:var(--accent);margin:16px 0 0}
+.hero-cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(250,246,238,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:18px -18px 0;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.sub::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+nav.sub a:hover{border-color:var(--accent);color:var(--accent-ink)}
+section.block{padding:32px 0 8px;scroll-margin-top:60px}
+h2{font-size:23px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--num);color:var(--accent);font-size:18px}
+.sec-lead{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmark{font-size:12px;font-weight:700;color:#8A5B00;background:var(--marker);border-radius:99px;padding:2px 10px}
+.formula{font-family:var(--num);font-weight:700;font-size:20px;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:10px;padding:10px 14px;margin:10px 0}
+.hl{background:linear-gradient(transparent 60%,var(--marker) 60%);font-weight:700}
+.ex{font-size:15px;color:var(--muted);background:var(--paper-2);border-radius:10px;padding:9px 13px;margin-top:10px}
+.ex b{color:var(--ink)}
+ul.cond{list-style:none;margin:10px 0 0;padding:0}
+ul.cond li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+ul.cond li:first-child{border-top:none}
+ul.cond .tag{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--num);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+ul.cond .d{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.qbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:16px;margin-bottom:10px;transition:all .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt.correct{border-color:#2E8B57;background:#E7F4EC;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E7F4EC;border:1.5px solid #2E8B57}
+.fb.ng{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nextbtn{margin-top:14px;width:100%;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:14px;font-size:16px;display:none}
+.nextbtn.show{display:block}
+.stats{font-family:var(--num);color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+footer{padding:30px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">rika ・ 中学3年</div>
+    <h1><span class="mk">理科</span>れんしゅう帳</h1>
+    <p class="lead">運動とエネルギー・生命の連続性・化学変化とイオン・天体の動き。</p>
+    <div class="hero-num">W=J/s</div>
+    <p class="hero-cap">＝ 仕事率の単位</p>
+  </div>
+</header>
+
+<nav class="sub">
+  <a href="#motion">運動とエネルギー</a>
+  <a href="#life">生命の連続性</a>
+  <a href="#ion">化学変化とイオン</a>
+  <a href="#space">天体の動き</a>
+  <a href="#quiz">クイズ</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="motion">
+  <h2><span class="no">01</span>運動とエネルギー</h2>
+  <p class="sec-lead">速さと仕事。計算問題が、いちばんよく出るところだよ。</p>
+  <div class="card">
+    <h3>速さ <span class="dmark">★だいじ</span></h3>
+    <div class="formula">速さ ＝ 距離 ÷ 時間</div>
+    <p><span class="hl">等速直線運動</span>は、速さも向きも変わらない運動。速さがどんどん変化する運動は<span class="hl">加速</span>といい、単位時間あたりの速さの変化量を加速度というよ。</p>
+    <div class="ex">例：120mを20秒で進む → 速さ 120÷20＝<b>6 m/s</b></div>
+  </div>
+  <div class="card">
+    <h3>力のつり合いと作用・反作用 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">つり合い</span>は、1つの物体にはたらく2力が等しく逆向き。
+    <span class="hl">作用・反作用</span>は、2つの物体の間でセットではたらき合う力だよ。</p>
+    <div class="ex">例：机の上の本 → 「本にはたらく重力」と「本をおさえる机の力」がつり合い</div>
+  </div>
+  <div class="card">
+    <h3>仕事・仕事率 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">仕事(J) ＝ 力(N) × 力の向きに動いた距離(m)</div>
+    <div class="formula">仕事率(W) ＝ 仕事(J) ÷ 時間(s)</div>
+    <div class="ex">例：20Nでぼうを3m持ち上げる → 仕事 20×3＝<b>60J</b>。これを4秒でやると仕事率 60÷4＝<b>15W</b></div>
+  </div>
+  <div class="card">
+    <h3>力学的エネルギーの保存 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">位置エネルギー</span>（高いほど大）と<span class="hl">運動エネルギー</span>（速いほど大）の和が、
+    摩擦がないときは<span class="hl">変わらない</span>（力学的エネルギー保存の法則）。</p>
+    <div class="ex">ブランコで、いちばん高いところは速さ0（運動エネルギー0）で、だんだん下につれて速くなる</div>
+  </div>
+</section>
+
+<section class="block" id="life">
+  <h2><span class="no">02</span>生命の連続性</h2>
+  <p class="sec-lead">細胞分裂・生殖・遺伝。しくみをつかむと覚えやすいよ。</p>
+  <div class="card">
+    <h3>細胞分裂 <span class="dmark">★だいじ</span></h3>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>体細胞分裂</b><span class="d">からだをつくる分裂。染色体の数は元と同じになるよ</span></div></li>
+      <li><span class="tag">2</span><div><b>減数分裂</b><span class="d">生殖のための分裂。染色体の数が<b>半分</b>になる（受精で元にもどる）</span></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>生殖 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">無性生殖</span>（雌雄なしで子どもができる）と<span class="hl">有性生殖</span>（卵と精子による）に分かれるよ。</p>
+    <div class="ex">例：ジャガイモ・イチゴ・サツマイモは無性生殖でもふえられる</div>
+  </div>
+  <div class="card">
+    <h3>遺伝 <span class="dmark">★だいじ</span></h3>
+    <p>形質を子に伝えるものを<span class="hl">遺伝子</span>という。
+    <span class="hl">メンデルの遺伝の法則</span>では、優性形質：劣性形質の比が 3：1 になるよ。</p>
+    <div class="ex">例：純粋なエンドウで「丸」と「しわ」を交配 → 子は全部「丸」。孙世代は「丸」：「しわ」＝<b>3：1</b></div>
+  </div>
+  <div class="card">
+    <h3>進化</h3>
+    <p>環境に合った特徴を持つ個体が生き残りやすく、子を多くのこして、形質が受け继がれていくことを<span class="hl">進化</span>というよ。</p>
+    <div class="ex">化石から、過去の生物と今の生物のつながりがわかる（相同器官など）</div>
+  </div>
+</section>
+
+<section class="block" id="ion">
+  <h2><span class="no">03</span>化学変化とイオン</h2>
+  <p class="sec-lead">イオン・電気分解・中和。化学記号もよく出るよ。</p>
+  <div class="card">
+    <h3>イオンのでき方 <span class="dmark">★だいじ</span></h3>
+    <p>原子が<b>電子（e⁻）</b>を買ったり受け取ったりしてできた、電気を帯びた粒子が<span class="hl">イオン</span>。
+    <span class="hl">陽イオン</span>は電子を買ったもの、<span class="hl">陰イオン</span>は電子を受け取ったもの。単原子イオンは化学式＋右上に電荷を書くよ。</p>
+    <div class="ex">Na⁺（ナトリウムイオン・陽）、Cl⁻（塩化物イオン・陰）、Ca²⁺、SO₄²⁻</div>
+  </div>
+  <div class="card">
+    <h3>電解質・電気分解 <span class="dmark">★だいじ</span></h3>
+    <p>水にとけると電気を通す物質を<span class="hl">電解質</span>（食塩・水酸化ナトリウムなど）、通さない物質を<span class="hl">非電解質</span>（砂糖・エタノールなど）という。</p>
+    <div class="ex">例：塩化銅水溶液の電気分解 → 陰極に銅、陽極に塩素。このとき電子e⁻は陰極にとどく</div>
+  </div>
+  <div class="card">
+    <h3>電池 <span class="dmark">★だいじ</span></h3>
+    <p>化学変化で電気エネルギーを取り出す装置。陽イオンになりやすい金属（亜鉛など）が<b>−極</b>、なりにくい金属（銅など）が<b>+極</b>になるよ。</p>
+    <div class="ex">例：亜鉛と銅の化学電池 → 亜鉛が−極、銅が+極。回路の外では電子が−極から+極へ流れる</div>
+  </div>
+  <div class="card">
+    <h3>中和と塩 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">酸 ＋ アルカリ → 水 ＋ 塩</div>
+    <p>中和すると<span class="hl">水</span>ができる。酸性とアルカリ性が打ち消し合って、<span class="hl">中性</span>に近づくよ。</p>
+    <div class="ex">例：塩酸＋水酸化ナトリウム水溶液 → 水＋塩化ナトリウム。pHは中性（７）に近づく</div>
+  </div>
+</section>
+
+<section class="block" id="space">
+  <h2><span class="no">04</span>天体の動き</h2>
+  <p class="sec-lead">太陽・星・月の动きと、季節の変化だよ。</p>
+  <div class="card">
+    <h3>太陽の1日の動き <span class="dmark">★だいじ</span></h3>
+    <p>太陽は<span class="hl">東</span>から上り、<span class="hl">南</span>の空でいちばん高くなり、<span class="hl">西</span>にしずむ。これは地球が<b>西から東へ自転</b>しているからだよ。</p>
+    <div class="ex">南中时刻は、昼のなかば。このとき、かげがいちばん短くなる</div>
+  </div>
+  <div class="card">
+    <h3>季節の変化 <span class="dmark">★だいじ</span></h3>
+    <p>地球が公転しながら自転軸があいているため、
+    <span class="hl">太陽の高度・昼の長さ・南中时刻</span>が変わって、季節ができる。</p>
+    <div class="ex">夏：太陽の高度が高く、昼が長い。冬：高度が低く、昼が短い</div>
+  </div>
+  <div class="card">
+    <h3>月の満ち欠け <span class="dmark">★だいじ</span></h3>
+    <p>月は<span class="hl">新月→上弦→満月→下弦→新月</span> を約29.5日でくりかえす。
+    月が光って見えるのは、<b>太陽の光を浴びている面</b>が見えているからだよ。</p>
+    <div class="ex">満月は新月の約15日後。月の地球に面する側がいつも同じ面（潮汐力）</div>
+  </div>
+  <div class="card">
+    <h3>惑星と星の動き</h3>
+    <p>太陽のまわりをまわる星を<span class="hl">惑星</span>、自分で光る星を<span class="hl">恒星</span>という。
+    星も1日で動いて見えるのは、地球が自転しているからだよ。
+    北極星はあまり動かないので、方位を調べるのに役立つ。</p>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <h2><span class="no">05</span>クイズ</h2>
+  <p class="sec-lead">★だいじの公式を多めに出して、正解するほどレベルが上がっていくよ。</p>
+  <div class="qbox">
+    <div class="qmeta"><span id="lvText">レベル 1</span><span id="qnText">問題 1</span></div>
+    <p class="qtext" id="qtext">読み込み中…</p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="nextbtn" id="nextbtn" type="button">つぎの問題へ</button>
+    <div class="stats" id="stats">正解 0 / 0</div>
+  </div>
+</section>
+
+</div>
+
+<footer>理科れんしゅう帳 ／ 中学3年</footer>
+
+<script>
+(function(){
+  var LV = {
+    1: [
+      {q:'【公式】速さを求める式は？', o:['距離 ÷ 時間','時間 ÷ 距離','距離 × 時間','力 × 時間'], a:0, imp:true, e:'速さ＝距離÷時間 だよ。'},
+      {q:'【公式】仕事を求める式は？', o:['力 × 動いた距離','力 ÷ 距離','質量 × 速さ','仕事 ÷ 時間'], a:0, imp:true, e:'仕事(J)＝力(N)×力の向きに動いた距離(m)。'},
+      {q:'【公式】仕事率を求める式は？', o:['仕事 ÷ 時間','力 × 距離','仕事 × 時間','質量 × 重力'], a:0, imp:true, e:'仕事率(W)＝仕事(J)÷時間(s)。'},
+      {q:'体細胞分裂後、染色体の数はどうなる？', o:['元と同じ','半分になる','2倍になる','バラバラになる'], a:0, e:'体細胞分裂では染色体の数は元と同じまま。'},
+      {q:'月が光って見えるのはなぜ？', o:['太陽の光をはねかえしているから','自分で光っているから','地球の光を反射しているから','星の光を集めているから'], a:0, e:'月自身は光らず、太陽の光を反射している。'}
+    ],
+    2: [
+      {q:'120mを20秒で進む速さは？', o:['6m/s','2.4m/s','2400m/s','60m/s'], a:0, e:'120÷20＝6m/s。'},
+      {q:'20Nの力で3m持ち上げたときの仕事は？', o:['60J','23J','6.7J','17J'], a:0, e:'20×3＝60J。'},
+      {q:'減数分裂で染色体の数はどうなる？', o:['半分になる','2倍になる','元と同じ','0になる'], a:0, imp:true, e:'減数分裂では染色体の数が半分になる。'},
+      {q:'【公式】中和でできるものは？', o:['水と塩','酸とアルカリ','水素と酸素','イオンと電子'], a:0, imp:true, e:'酸＋アルカリ→水＋塩。'},
+      {q:'Na⁺はどんなイオン？', o:['陽イオン','陰イオン','原子そのもの','中性のイオン'], a:0, e:'Na⁺は電子を失って＋に帯びた陽イオン。'}
+    ],
+    3: [
+      {q:'60Jの仕事を4秒でしたときの仕事率は？', o:['15W','240W','0.067W','64W'], a:0, e:'60÷4＝15W。'},
+      {q:'メンデルの遺伝で、优性形質と劣性形質の比は？', o:['3:1','1:1','1:3','2:1'], a:0, imp:true, e:'孙世代の比は优性形質：劣性形質＝3：1。'},
+      {q:'塩化銅水溶液の電気分解で陰極に発生するのは？', o:['銅','塩素','水素','酸素'], a:0, e:'陰極に銅、陽極に塩素が出る。'},
+      {q:'太陽はどの向きに動く？', o:['東から南を通って西へ','西から東へ','南から北へ','北から南へ'], a:0, imp:true, e:'太陽は東から上り、南の空で高くなり、西にしずむ。'},
+      {q:'地球が自転している向きは？', o:['西から東','東から西','北から南','南から北'], a:0, imp:true, e:'地球は西から東へ自転している。'}
+    ],
+    4: [
+      {q:'摩擦がないとき、振り子の力学的エネルギーは？', o:['いつも一定','だんだん減る','だんだん増える','向きだけ変わる'], a:0, imp:true, e:'力学的エネルギー保存の法則：位置＋運動のエネルギーは一定。'},
+      {q:'電池で−極になるのはふつうとの金属？', o:['陽イオンになりやすい金属','陽イオンになりにくい金属','質量が小さい金属','磁石につく金属'], a:0, e:'イオンになりやすい亜鉛などが−極になる。'},
+      {q:'月の満ち欠けの周期は约？', o:['29.5日','14日','365日','7日'], a:0, imp:true, e:'新月から次の新月まで約29.5日。'},
+      {q:'南中のとき、かげは？', o:['いちばん短い','いちばん長い','なくなない','東側にのびる'], a:0, e:'南中時は太陽が最も高く、かげは最短。'},
+      {q:'無性生殖でふえる生き物の例はどれ？', o:['ジャガイモ','ヒト','メダカ','ゾウ'], a:0, e:'ジャガイモやイチゴは無性生殖でもふえるよ。'}
+    ],
+    5: [
+      {q:'北極星が方位の基準になる理由は？', o:['ほとんど動かないから','とても明るいから','一番高いから','赤く光るから'], a:0, e:'北極星は北の空でほとんど動かないため方位の基準になる。'},
+      {q:'季衝ができるのは地球が何をしているから？', o:['自軸をかたむけながら公しながら転している','自転だけしている','止まっている','月のまわりをまわっている'], a:0, imp:true, e:'地球の公転と自転軸のかたむきで、太陽高度と昼の長さが変化する。'},
+      {q:'【公式】力学的エネルギーの保存をことばで言うと？', o:['位置エネルギーと運動エネルギーの和は一定','運動エネルギーだけが一定','位置エネルギーだけが一定','摩擦があるほど賯える'], a:0, imp:true, e:'摩擦がなければ、兩個のエネルギーの和は変わらない。'},
+      {q:'電池の中では電子はどんな向きに流れる？', o:['−極から+極へ（回路の外）','+極から−極へ（回路の外）','流れない','両方向に流れる'], a:0, e:'回路の外では電子は−極から+極へ流れる。'},
+      {q:'惑星と恒星のちがいで、正しいのは？', o:['恒星は自分で光る、惑星は光らない','惑星は自分で光る','星は高いところにある','恒星は太陽のまわりをまわる'], a:0, imp:true, e:'恒星は自ら光る星、惑星は自ら光らない星。'}
+    ]
+  };
+  var lv = 1, queue = [], cur = null, total = 0, ok = 0, sinceReview = 0;
+  var reviewQ = [];
+  var qtextEl = document.getElementById('qtext');
+  var optsEl = document.getElementById('opts');
+  var fbEl = document.getElementById('fb');
+  var nextEl = document.getElementById('nextbtn');
+  var statsEl = document.getElementById('stats');
+  var lvEl = document.getElementById('lvText');
+  var qnEl = document.getElementById('qnText');
+
+  function refill(){
+    var pool = LV[lv].slice();
+    while(pool.length){ queue.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+  }
+  function pick(){
+    if(!queue.length) refill();
+    cur = queue.shift();
+    sinceReview++;
+    if(reviewQ.length && sinceReview >= 3){ cur = reviewQ.shift(); sinceReview = 0; }
+    render();
+  }
+  function render(){
+    lvEl.textContent = 'レベル ' + lv;
+    qnEl.textContent = '問題 ' + (total + 1);
+    qtextEl.innerHTML = (cur.imp ? '<span class="dmark">★ だいじ</span> ' : '') + cur.q;
+    optsEl.innerHTML = '';
+    cur.o.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = t;
+      b.addEventListener('click', function(){ answer(i, b); });
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.className = 'nextbtn';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  function answer(i, btn){
+    var correct = (i === cur.a);
+    var buttons = optsEl.querySelectorAll('.opt');
+    buttons.forEach(function(b){ b.disabled = true; });
+    buttons[cur.a].classList.add('correct');
+    if(!correct) btn.classList.add('wrong');
+    fbEl.className = 'fb show ' + (correct ? 'ok' : 'ng');
+    fbEl.innerHTML = '<b>' + (correct ? 'せいかい！' : 'おしい！') + '</b> ' + cur.e;
+    total++;
+    if(correct){ ok++; lv = Math.min(5, lv + 1); }
+    else { reviewQ.push(cur); }
+    nextEl.className = 'nextbtn show';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  nextEl.addEventListener('click', function(){ pick(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 20, behavior:'smooth'}); });
+
+  refill();
+  pick();
+})();
+</script>
+</body>
+</html>

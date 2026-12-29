@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>国語れんしゅう帳 中3 〜古文・漢文・古典文法〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F3EDE1; --ink:#26252B; --muted:#6B6870; --line:#E4DCCD;
+  --accent:#7A5AA0; --accent-ink:#57407A; --accent-soft:#E6DFF2;
+  --bad:#C24E37; --bad-soft:#F8E2DA; --marker:#F6D873;
+  --radius:14px;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --num:"Atkinson Hyperlegible","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 34px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-family:var(--num);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,6.5vw,38px);line-height:1.3;margin:6px 0 4px;font-weight:700}
+h1 .mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.hero-num{font-family:var(--num);font-weight:700;font-size:clamp(40px,11vw,64px);line-height:1.15;color:var(--accent);margin:16px 0 0}
+.hero-cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(250,246,238,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:18px -18px 0;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.sub::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+nav.sub a:hover{border-color:var(--accent);color:var(--accent-ink)}
+section.block{padding:32px 0 8px;scroll-margin-top:60px}
+h2{font-size:23px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--num);color:var(--accent);font-size:18px}
+.sec-lead{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmark{font-size:12px;font-weight:700;color:#8A5B00;background:var(--marker);border-radius:99px;padding:2px 10px}
+.formula{font-family:var(--num);font-weight:700;font-size:19px;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:10px;padding:10px 14px;margin:10px 0}
+.hl{background:linear-gradient(transparent 60%,var(--marker) 60%);font-weight:700}
+.ex{font-size:15px;color:var(--muted);background:var(--paper-2);border-radius:10px;padding:9px 13px;margin-top:10px}
+.ex b{color:var(--ink)}
+ul.cond{list-style:none;margin:10px 0 0;padding:0}
+ul.cond li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+ul.cond li:first-child{border-top:none}
+ul.cond .tag{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--num);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+ul.cond .d{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.qbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:16px;margin-bottom:10px;transition:all .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt.correct{border-color:#2E8B57;background:#E7F4EC;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E7F4EC;border:1.5px solid #2E8B57}
+.fb.ng{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nextbtn{margin-top:14px;width:100%;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:14px;font-size:16px;display:none}
+.nextbtn.show{display:block}
+.stats{font-family:var(--num);color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+footer{padding:30px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">kokugo ・ 中学3年</div>
+    <h1><span class="mk">国語</span>れんしゅう帳</h1>
+    <p class="lead">古文・漢文・古典文法・現代文の読解。古典の仕上げだよ。</p>
+    <div class="hero-num">ゐ→い</div>
+    <p class="hero-cap">＝ 歴史的仮名遣いの読み</p>
+  </div>
+</header>
+
+<nav class="sub">
+  <a href="#kobun">古文</a>
+  <a href="#kanbun">漢文</a>
+  <a href="#bunpo">古典文法</a>
+  <a href="#gendai">現代文の読解</a>
+  <a href="#quiz">クイズ</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="kobun">
+  <h2><span class="no">01</span>古文</h2>
+  <p class="sec-lead">歴史的仮名遣いと、代表的な古文の作者・ジャンルをおぼえよう。</p>
+  <div class="card">
+    <h3>歴史的仮名遣い <span class="dmark">★だいじ</span></h3>
+    <p>古文の仮名は今と読み方がちがうよ。代表的なルールを押さえよう。</p>
+    <div class="ex">ゐ → い ／ を → お ／ え・ゑ → え<br>語中・語尾の「は行」→「わ・い・う・え・お」で読む（こひぢ → こいぢ）<br>「む」→ ん と読むことが多い</div>
+  </div>
+  <div class="card">
+    <h3>代表的な古文 <span class="dmark">★だいじ</span></h3>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>竹取物語</b><span class="d">平安時代・作者不碪。かぐや姫の話。「物語の祖」とよばれる</span></div></li>
+      <li><span class="tag">2</span><div><b>平家物語</b><span class="d">軍記物語。「祇園精舎の鐘の声」で始まる。琵琶法師が語り伝えた</span></div></li>
+      <li><span class="tag">3</span><div><b>徒然草</b><span class="d">吉田兼好（徒然草の作者）。「つれづれなるままに」で始まる随筆</span></div></li>
+      <li><span class="tag">4</span><div><b>おくのほそ道</b><span class="d">松尾芭蕉の紀行文。俳句も含む</span></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>和歌の形式 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">短歌 ＝ 五・七・五・七・七（三十一文字）</div>
+    <div class="ex">万葉集（奈良時代）／古今和歌集・新古今和歌集（平安時代以降）</div>
+  </div>
+</section>
+
+<section class="block" id="kanbun">
+  <h2><span class="no">02</span>漢文</h2>
+  <p class="sec-lead">訓読のきほん。レ点と一二点を覚えると読めるようになるよ。</p>
+  <div class="card">
+    <h3>レ点・一二点 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">レ点</span>は「すぐ下の漢字を先に読む」印、<span class="hl">一二点</span>は「一をつけた部分を先に読む」印だよ。</p>
+    <div class="ex">例：「不読（レ）書」→「無」の下に「レ」があるので「書を読まず」→「書」→「読む」→「無」の順に読む</div>
+  </div>
+  <div class="card">
+    <h3>論語・漢詩 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">論語</span>は孔子と弟子の言葉を集めた書物。<b>「子曰く」</b>で話が始まるよ。漢詩は一句あたりの字数と句の数で「五言絶句」などとよぶ。</p>
+    <div class="ex">例：「温故知新」（古いことを学び直して新しいものを知る）は論語の言葉だよ</div>
+  </div>
+</section>
+
+<section class="block" id="bunpo">
+  <h2><span class="no">03</span>古典文法</h2>
+  <p class="sec-lead">古典の助動詞が、意味の大事なところをつかさどるよ。</p>
+  <div class="card">
+    <h3>おもな助動詞 <span class="dmark">★だいじ</span></h3>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>けり</b><span class="d">過去・詠嘆を表す助動詞を聞かれたら、まずはけりを思い出そう</span></div></li>
+      <li><span class="tag">2</span><div><b>べし</b><span class="d">当然・義務・意志・可能・命令など、いろいろな意味で使われる</span></div></li>
+      <li><span class="tag">3</span><div><b>む</b><span class="d">推量・意志・適当を表す助動詞</span></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>現代語とのちがい <span class="dmark">★だいじ</span></h3>
+    <p>古文では、主語を<span class="hl">よく省略</span>するよ。文脈から「だれが」を読み取るのがコツ🍰</p>
+    <div class="ex">古文では「〜しけり」のような過去表現の形で、すでにあったことを表すことが多い</div>
+  </div>
+</section>
+
+<section class="block" id="gendai">
+  <h2><span class="no">04</span>現代文の読解</h2>
+  <p class="sec-lead">評論の論理の展開と、小説の表現技法をおさえよう。</p>
+  <div class="card">
+    <h3>評論の読み方 <span class="dmark">★だいじ</span></h3>
+    <p>話の流れを<span class="hl">話題提示→結論の予測→具体例→結論</span>の構造でおって、作者の主張をつかもう。</p>
+    <div class="ex">「しかし」の後には反対の内容、「つまり」の後にはまとめが続くことが多いよ</div>
+  </div>
+  <div class="card">
+    <h3>表現技法 <span class="dmark">★だいじ</span></h3>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>比喩</b><span class="d">直接喩（〜のようだ）・隠喩（〜だ）・擬人法（人でないものを人のように）</span></div></li>
+      <li><span class="tag">2</span><div><b>体言止め</b><span class="d">文を名詞で終わらせて余韻を残す表現</span></div></li>
+      <li><span class="tag">3</span><div><b>倒置法</b><span class="d">語順を入れかえて強調する表現</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <h2><span class="no">05</span>クイズ</h2>
+  <p class="sec-lead">★だいじの公式を多めに出して、正解するほどレベルが上がっていくよ。</p>
+  <div class="qbox">
+    <div class="qmeta"><span id="lvText">レベル 1</span><span id="qnText">問題 1</span></div>
+    <p class="qtext" id="qtext">読み込み中…</p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="nextbtn" id="nextbtn" type="button">つぎの問題へ</button>
+    <div class="stats" id="stats">正解 0 / 0</div>
+  </div>
+</section>
+
+</div>
+
+<footer>国語れんしゅう帳 ／ 中学3年</footer>
+
+<script>
+(function(){
+  var LV = {
+    1: [
+      {q:'【だいじ】短歌は五・七・五・七・のあと何？', o:['七（五七調五七七）','五','六','八'], a:0, imp:true, e:'短歌は五・七・五・七・七 で合計三十一文字。'},
+      {q:'古文の「ゐ」はどう読む？', o:['い','ゐ','うぃ','ゆ'], a:0, imp:true, e:'歴史的仮名遣いで「ゐ」は「い」と読む。'},
+      {q:'「物語の祖」とよばれる古文は？', o:['竹取物語','平家物語','徒然草','おくのほそ道'], a:0, imp:true, e:'竹取物語は平安時代のかぐや结の物語で「物語の祖」とよばれる。'},
+      {q:'「祇園精舎の鐘の声」で始まる古文は？', o:['平家物語','竹取物語','枕草子','徒然草'], a:0, imp:true, e:'平家物語は軍記物語で「祇園精舎の鐘の声」から始まる。'},
+      {q:'レ点は何を表す印？', o:['すぐ下の漢字を先に読む','上の漢字を先に読む','仮名を加える','割り符を取り除く'], a:0, imp:true, e:'レ点は「すぐ下の字を先に読む」印。'}
+    ],
+    2: [
+      {q:'「徒然草」の作者は？', o:['吉田兼好','松尾芭蕉','清少納言','鴨長明'], a:0, imp:true, e:'徒然草の作者は吉田兼好（兼好法師）。'},
+      {q:'「おくのほそ道」の作者は？', o:['松尾芭蕉','吉田兼好','清少納言','紫式部'], a:0, imp:true, e:'おくのほそ道は松尾芭蕉の紀行文。'},
+      {q:'「論語」はだれの言葉をまとめた書物？', o:['孔子','孟子','朱子','老子'], a:0, imp:true, e:'論語は孔子と弟子の言葉をまとめた書物。'},
+      {q:'古文では主語をどうすることが多い？', o:['省略する','最初に置く','最後に置く','変更しない'], a:0, e:'古文では主語をよく省略する。'},
+      {q:'比喩のうち「〜のようだ」の形は？', o:['直接喩','隠喩','擬人法','倒置法'], a:0, imp:true, e:'「〜のようだ」は直接喩（直喩）。'}
+    ],
+    3: [
+      {q:'一二点の用法で正しいのは？', o:['「一」の部分を先に読み、「二」の部分を後に読む','「二」の部分を先に読む','読まない字を示す','仮名を添える'], a:0, e:'一二点は「一」を先に読み、あとで「二」を読む。'},
+      {q:'古典文法の「べし」が表す意味に含まれないのは？', o:['否定','当然','命令','可能'], a:0, e:'べしは当然・义务・意志・可能・命令を表すが、否定は表さない。'},
+      {q:'擬人法の説明として正しいのは？', o:['人でないものを人のように表す','たとえを使う','語順を入れかえる','名詞で文を終わる'], a:0, e:'擬人法は人でないものを人のように表す。'},
+      {q:'「体言止め」とは？', o:['文を名詞で終わらせる','文を動詞で終わらせる','語順を入れかえる','並列にする'], a:0, e:'体言止めは文を名詞で終えて余韻を残す手法。'},
+      {q:'「温故知新」の意味は？', o:['古いことを学び直して新しいものを知る','古いことを忘れる','新しいことだけを学ぶ','古いものを残す'], a:0, e:'温故知新は古いことを学び直して新しい知恵を得ること。'}
+    ],
+    4: [
+      {q:'評論の文章の構成で、作者の主張が入るのは？', o:['「しかし」や「つまり」の前後','最初の段落だけ','最後の段落だけ','具体例の部分だけ'], a:0, e:'つなぎ言葉の前後に主張が入るよ。'},
+      {q:'倒置法の説明として正しいのは？', o:['語順を入れかえて強調する','たとえを使って説明する','文を名詞で終える','短く区切って並列する'], a:0, e:'倒置法は語順を入れかえて強調する表現技法。'},
+      {q:'「古今和歌集」と「万葉集」のちがいとして正しいのは？', o:['万葉集が先で、古今和歌集は後','古今和歌集が先','二つは同じ時代のもの','二つは同じ編者'], a:0, e:'万葉集が奈良・天平の時代で、古今和歌集は後の平安時代。'},
+      {q:'【だいじ】漢文の訓読で「不読書」にレ点があるとき、間違った読み方は？', o:['不を先に読む','書を先に読む','読書を読まずと読む','順序に注意して読む'], a:0, e:'レ点があるときは不を最後に読む（書を読まず）。'},
+      {q:'「隠喩」の形は？', o:['〜だ（〜と断言する）','〜のようだ','〜となる','〜のために'], a:0, imp:true, e:'隠喩（メタファー）は「〜だ」の形でたとえる。'}
+    ],
+    5: [
+      {q:'万葉集の俳人・歌人といったら？', o:['柿本人麻呂・山上億良','吉田兼好','松尾芭蕉','紫式部'], a:0, imp:true, e:'万葉集を代表する歌人は柿本人麻呂・山上億良。'},
+      {q:'古典の助動詞「む」が表さない意味は？', o:['過去','推量','意志','適当'], a:0, imp:true, e:'「む」は推量・意志・適当を表すが、過去（けり）は含まない。'},
+      {q:'漢詩で「五言絶句」といったら何のこと？', o:['一句が五字・四句の詩','一句が五字・八句の詩','五句の詩','五人の詩人'], a:0, e:'五言絶句は一句が五字、全四句の漢詩。'},
+      {q:'古文を現代語訳するときのコツは？', o:['省略された主語を文脈から補う','主語を絶対に変えない','一本調子で読む','仮名をすべて音読みする'], a:0, imp:true, e:'古文は主語がよく省略されるので、文脈から補う。'},
+      {q:'「徒然草」のジャンルは？', o:['随筆','物語','日記','軍記'], a:0, imp:true, e:'徒然草は兼好法師の随筆。'}
+    ]
+  };
+  var lv = 1, queue = [], cur = null, total = 0, ok = 0, sinceReview = 0;
+  var reviewQ = [];
+  var qtextEl = document.getElementById('qtext');
+  var optsEl = document.getElementById('opts');
+  var fbEl = document.getElementById('fb');
+  var nextEl = document.getElementById('nextbtn');
+  var statsEl = document.getElementById('stats');
+  var lvEl = document.getElementById('lvText');
+  var qnEl = document.getElementById('qnText');
+
+  function refill(){
+    var pool = LV[lv].slice();
+    while(pool.length){ queue.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+  }
+  function pick(){
+    if(!queue.length) refill();
+    cur = queue.shift();
+    sinceReview++;
+    if(reviewQ.length && sinceReview >= 3){ cur = reviewQ.shift(); sinceReview = 0; }
+    render();
+  }
+  function render(){
+    lvEl.textContent = 'レベル ' + lv;
+    qnEl.textContent = '問題 ' + (total + 1);
+    qtextEl.innerHTML = (cur.imp ? '<span class="dmark">★ だいじ</span> ' : '') + cur.q;
+    optsEl.innerHTML = '';
+    cur.o.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = t;
+      b.addEventListener('click', function(){ answer(i, b); });
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.className = 'nextbtn';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  function answer(i, btn){
+    var correct = (i === cur.a);
+    var buttons = optsEl.querySelectorAll('.opt');
+    buttons.forEach(function(b){ b.disabled = true; });
+    buttons[cur.a].classList.add('correct');
+    if(!correct) btn.classList.add('wrong');
+    fbEl.className = 'fb show ' + (correct ? 'ok' : 'ng');
+    fbEl.innerHTML = '<b>' + (correct ? 'せいかい！' : 'おしい！') + '</b> ' + cur.e;
+    total++;
+    if(correct){ ok++; lv = Math.min(5, lv + 1); }
+    else { reviewQ.push(cur); }
+    nextEl.className = 'nextbtn show';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  nextEl.addEventListener('click', function(){ pick(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 20, behavior:'smooth'}); });
+
+  refill();
+  pick();
+})();
+</script>
+</body>
+</html>

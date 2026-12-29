@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>公民れんしゅう帳 中3 〜日本国憲法と基本的人権〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F3EDE1; --ink:#26252B; --muted:#6B6870; --line:#E4DCCD;
+  --accent:#3A7CA5; --accent-ink:#2A5A78; --accent-soft:#DCE8F2;
+  --bad:#C24E37; --bad-soft:#F8E2DA; --marker:#F6D873;
+  --radius:14px;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --num:"Atkinson Hyperlegible","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 34px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-family:var(--num);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,6.5vw,38px);line-height:1.3;margin:6px 0 4px;font-weight:700}
+h1 .mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.hero-num{font-family:var(--num);font-weight:700;font-size:clamp(34px,9.5vw,56px);line-height:1.15;color:var(--accent);margin:16px 0 0}
+.hero-cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(250,246,238,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:18px -18px 0;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.sub::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+nav.sub a:hover{border-color:var(--accent);color:var(--accent-ink)}
+section.block{padding:32px 0 8px;scroll-margin-top:60px}
+h2{font-size:23px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--num);color:var(--accent);font-size:18px}
+.sec-lead{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmark{font-size:12px;font-weight:700;color:#8A5B00;background:var(--marker);border-radius:99px;padding:2px 10px}
+.formula{font-family:var(--num);font-weight:700;font-size:19px;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:10px;padding:10px 14px;margin:10px 0}
+.hl{background:linear-gradient(transparent 60%,var(--marker) 60%);font-weight:700}
+.ex{font-size:15px;color:var(--muted);background:var(--paper-2);border-radius:10px;padding:9px 13px;margin-top:10px}
+.ex b{color:var(--ink)}
+ul.cond{list-style:none;margin:10px 0 0;padding:0}
+ul.cond li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+ul.cond li:first-child{border-top:none}
+ul.cond .tag{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--num);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+ul.cond .d{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.qbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:16px;margin-bottom:10px;transition:all .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt.correct{border-color:#2E8B57;background:#E7F4EC;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E7F4EC;border:1.5px solid #2E8B57}
+.fb.ng{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nextbtn{margin-top:14px;width:100%;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:14px;font-size:16px;display:none}
+.nextbtn.show{display:block}
+.stats{font-family:var(--num);color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+footer{padding:30px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">koumin ・ 中学3年</div>
+    <h1><span class="mk">公民</span>れんしゅう帳</h1>
+    <p class="lead">日本国憲法と基本的人権、民主政治、経済のしくみを学ぼう。</p>
+    <div class="hero-num">3つ</div>
+    <p class="hero-cap">＝ 憲法の三大原則</p>
+  </div>
+</header>
+
+<nav class="sub">
+  <a href="#kenpo">日本国憲法</a>
+  <a href="#jinken">基本的人権</a>
+  <a href="#seiji">民主政治と選挙</a>
+  <a href="#keizai">経済と国際社会</a>
+  <a href="#quiz">クイズ</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="kenpo">
+  <h2><span class="no">01</span>日本国憲法</h2>
+  <p class="sec-lead">国のルールのいちばん上にあるのが憲法だよ。</p>
+  <div class="card">
+    <h3>憲法の三大原則 <span class="dmark">★だいじ</span></h3>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>国民主権</b><span class="d">国のあり方を決める力は国民にある</span></div></li>
+      <li><span class="tag">2</span><div><b>基本的人権の尊重</b><span class="d">人が生まれながらにもつ権利を認めて守る</span></div></li>
+      <li><span class="tag">3</span><div><b>平和主義</b><span class="d">戦争を放棄し、戦力を保持しない（憲法第9条）</span></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>憲法は最高法規 <span class="dmark">★だいじ</span></h3>
+    <p>憲法は国のルールの<span class="hl">最高法規</span>。憲法に反する法律や命令は認められないよ。</p>
+    <div class="ex">1946年11月3日に公布、1947年5月3日に施行された</div>
+  </div>
+  <div class="card">
+    <h3>憲法改正の手続き <span class="dmark">★だいじ</span></h3>
+    <div class="formula">各議院で出席議員の3分の2以上の賛成 → 国民投票で過半数</div>
+    <p>ふつうの法律より、ずっとハードルが高いよ。</p>
+  </div>
+</section>
+
+<section class="block" id="jinken">
+  <h2><span class="no">02</span>基本的人権</h2>
+  <p class="sec-lead">人の権利の種類を整理しよう。</p>
+  <div class="card">
+    <h3>基本的人権の分類 <span class="dmark">★だいじ</span></h3>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>平等権</b><span class="d">法のもとで平等。差別をしてはいけない</span></div></li>
+      <li><span class="tag">2</span><div><b>自由権</b><span class="d">精神・身体・経済の3つ（思考の自由、生命の保障、職業選択の自由 など）</span></div></li>
+      <li><span class="tag">3</span><div><b>社会権</b><span class="d">生存権・教育を受ける権利・労働基本権</span></div></li>
+      <li><span class="tag">4</span><div><b>参政権</b><span class="d">選挙権など、政治に参加する権利</span></div></li>
+      <li><span class="tag">5</span><div><b>請求権</b><span class="d">権利が害されたとき国に守ってもらう権利</span></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>生存権・教育を受ける権利 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">生存権</span>は「健康で文化的な最低限度の生活」をいとなむ権利（第25条）。
+    <span class="hl">教育を受ける権利</span>は普通教育を受ける権利（第26条）。</p>
+  </div>
+  <div class="card">
+    <h3>公共の福祉</h3>
+    <p>基本的人権は、<span class="hl">公共の福祉</span>のために制限されることがあるよ。
+    自分の権利で人の権利を傷つけてはいけない。</p>
+  </div>
+</section>
+
+<section class="block" id="seiji">
+  <h2><span class="no">03</span>民主政治と選挙</h2>
+  <p class="sec-lead">選挙のきまりと三権分立。テストでよく出るよ。</p>
+  <div class="card">
+    <h3>選挙の4原則 <span class="dmark">★だいじ</span></h3>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>普通選挙</b><span class="d">年齢に達していれば誰でも選挙権を持つ</span></div></li>
+      <li><span class="tag">2</span><div><b>平等選挙</b><span class="d">一人ひとりの票の価値は平等</span></div></li>
+      <li><span class="tag">3</span><div><b>直接選挙</b><span class="d">有権者が立候補者を直接選ぶ</span></div></li>
+      <li><span class="tag">4</span><div><b>秘密選挙</b><span class="d">誰に投票したかはわからないようにする</span></div></li>
+    </ul>
+    <div class="ex">日本は18歳以上で選挙権があるよ</div>
+  </div>
+  <div class="card">
+    <h3>三権分立 <span class="dmark">★だいじ</span></h3>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>立法権（国会）</b><span class="d">法律をつくる。衆議院・参議院の二院制</span></div></li>
+      <li><span class="tag">2</span><div><b>行政権（内閣）</b><span class="d">法律に基づいて政治を行う</span></div></li>
+      <li><span class="tag">3</span><div><b>司法権（裁判所）</b><span class="d">裁判を行う。最高裁判所と下級裁判所</span></div></li>
+    </ul>
+    <div class="ex">権力が一か所に集まらないように、お互いにチェックし合うしくみ</div>
+  </div>
+  <div class="card">
+    <h3>地方自治</h3>
+    <p>地方のことを地方で決めるしくみを<span class="hl">地方自治</span>という。
+    都道府県や市町村の長と議員は住民の選挙で選ばれるよ。</p>
+  </div>
+</section>
+
+<section class="block" id="keizai">
+  <h2><span class="no">04</span>経済と国際社会</h2>
+  <p class="sec-lead">経済のしくみと、世界とのつながりを見ていこう。</p>
+  <div class="card">
+    <h3>市場経済と需要・供給 <span class="dmark">★だいじ</span></h3>
+    <p>ものを売り買いする場所を<span class="hl">市場</span>という。
+    <b>需要</b>（ほしい量）と<b>供給</b>（売れる量）で価格が決まるよ。</p>
+    <div class="ex">需要が供給より多いと価格は上がり、供給が多いと価格は下がる</div>
+  </div>
+  <div class="card">
+    <h3>税と社会保障 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">直接税</span>は所得税のように直接払う税、
+    <span class="hl">間接税</span>は消費税のように商品の価格に含まれる税だよ。</p>
+    <div class="ex">社会保障の4つ：公的扶助・社会保険・社会福祉・公衆衛生</div>
+  </div>
+  <div class="card">
+    <h3>国際連合と国際社会 <span class="dmark">★だいじ</span></h3>
+    <p>世界平和のために作られたのが<span class="hl">国際連合（国連）</span>。
+    安全保障理事会には常任理事国（米・英・仏・露・中）があるよ。</p>
+    <div class="ex">グローバル化：世界の人・もの・お金の行き来が活発になること</div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <h2><span class="no">05</span>クイズ</h2>
+  <p class="sec-lead">★だいじのポイントを多めに出して、正解するほどレベルが上がっていくよ。</p>
+  <div class="qbox">
+    <div class="qmeta"><span id="lvText">レベル 1</span><span id="qnText">問題 1</span></div>
+    <p class="qtext" id="qtext">読み込み中…</p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="nextbtn" id="nextbtn" type="button">つぎの問題へ</button>
+    <div class="stats" id="stats">正解 0 / 0</div>
+  </div>
+</section>
+
+</div>
+
+<footer>公民れんしゅう帳 ／ 中学3年</footer>
+
+<script>
+(function(){
+  var LV = {
+    1: [
+      {q:'【だいじ】憲法の三大原則に含まれないのは？', o:['義務の平等','国民主権','基本的人権の尊重','平和主義'], a:0, imp:true, e:'三大原則は国民主権・基本的人権の尊重・平和主義。'},
+      {q:'【だいじ】憲法第9条が決めているのは？', o:['戦争の放棄と戦力の不保持','選挙の公平','税の公正','裁判の公開'], a:0, imp:true, e:'第9条は戦争の放棄と戦力の不保持を定めている。'},
+      {q:'国のルールのいちばん上にあるのは？', o:['憲法','法律','命令','条例'], a:0, imp:true, e:'憲法が最高法規で、その下に法律がある。'},
+      {q:'日本国憲法が施行されたのは？', o:['1947年5月3日','1946年11月3日','1950年5月3日','1970年6月1日'], a:0, imp:true, e:'公布は1946年11月3日、施行は1947年5月3日。'},
+      {q:'【だいじ】行政権を持っているのは？', o:['内閣','国会','裁判所','地方議会'], a:0, imp:true, e:'行政権は内閣が持っているよ。'}
+    ],
+    2: [
+      {q:'「健康で文化的な最低限度の生活」を求める権利は？', o:['生存権','平等権','自由権','参政権'], a:0, imp:true, e:'生存権（第25条）だよ。'},
+      {q:'【だいじ】選挙の4原則に含まれないのは？', o:['公開選挙','普通選挙','平等選挙','直接選挙'], a:0, imp:true, e:'選挙の4原則は普通・平等・直接・秘密。公開選挙はないよ。'},
+      {q:'【だいじ】日本の選挙権は何歳から？', o:['18歳以上','20歳以上','16歳以上','17歳以上'], a:0, imp:true, e:'日本は18歳以上で選挙権があるよ。'},
+      {q:'【だいじ】法律をつくる権利を持つのは？', o:['国会','内閣','裁判所','県庁'], a:0, imp:true, e:'立法権は国会が持っている。'},
+      {q:'人が生まれながらにもつ権利を何という？', o:['基本的人権','選挙権','義務','請求権'], a:0, e:'人が生まれながらにもつ権利は基本的人権。'}
+    ],
+    3: [
+      {q:'【だいじ】憲法改正で国会に必要なのは？', o:['各議院で出席議員の3分の2以上の賛成','両議院の過半数の賛成','国民投票で3分の2','内閣の決定だけ'], a:0, imp:true, e:'憲法改正は各議院で3分の2以上の賛成が必要。'},
+      {q:'【だいじ】司法権を持つのは？', o:['裁判所','国会','内閣','地方議会'], a:0, imp:true, e:'司法権（裁判）は裁判所が持つ。'},
+      {q:'基本的人権が制限される理由として正しいのは？', o:['公共の福祉のため','国のお金がないから','選挙のときだけ','憲法がないから'], a:0, imp:true, e:'基本的人権は公共の福祉のために制限されることがある。'},
+      {q:'値段が需要と供給で決まる場所を何という？', o:['市場','工場','代理店','倉庫'], a:0, e:'売り買いされる場所を市場という。'},
+      {q:'【だいじ】国連の常任理事国は？', o:['米・英・仏・露・中','10か国','全加盟国','3か国'], a:0, imp:true, e:'常任理事国は米・英・仏・露・中。'}
+    ],
+    4: [
+      {q:'消費税のように商品の価格に含まれる税は？', o:['間接税','直接税','固定資産税','均等税'], a:0, imp:true, e:'消費税は間接税。'},
+      {q:'【だいじ】教育を受ける権利を定めている条は？', o:['第26条','第25条','第9条','第5条'], a:0, imp:true, e:'教育を受ける権利は第26条。'},
+      {q:'【だいじ】「国民主権」の説明は？', o:['国のあり方を決める力は国民にある','国民が法律を作る','国が国民を守る','国民が税を払う'], a:0, imp:true, e:'国のあり方を決める力が国民にあること。'},
+      {q:'社会保障の4つに含まれないのは？', o:['税金の減免','公的扶助','社会保険','公衆衛生'], a:0, imp:true, e:'社会保障の4つは公的扶助・社会保険・社会福祉・公衆衛生。'},
+      {q:'【だいじ】憲法改正は最後に何で決める？', o:['国民投票の過半数','内閣の承認','裁判所の判断','地方議会の決議'], a:0, imp:true, e:'国会の3分の2の賛成のあと、国民投票の過半数で成立。'}
+    ],
+    5: [
+      {q:'【だいじ】国際連合が生まれたのはいつ？', o:['1945年','1931年','1960年','2000年'], a:0, imp:true, e:'国際連合は1945年に生まれた国際平和のための組織。'},
+      {q:'政治に参加する権利を何という？', o:['参政権','社会権','自由権','平等権'], a:0, imp:true, e:'政治に参加する権利は参政権。'},
+      {q:'地方のことを地方で決めるしくみを何という？', o:['地方自治','三権分立','国民主権','議院内閣制'], a:0, imp:true, e:'地方のことを地方で決めるしくみは地方自治。'},
+      {q:'所得税のように直接払う税は？', o:['直接税','間接税','消費税','固定資産税'], a:0, imp:true, e:'所得税は直接税。'},
+      {q:'グローバル化とは？', o:['世界の人・もの・お金の行き来が活発になること','輸出入が禁止されること','国内だけの取引になること','人口が減ること'], a:0, e:'グローバル化は世界の人・もの・お金の行き来が活発になること。'}
+    ]
+  };
+  var lv = 1, queue = [], cur = null, total = 0, ok = 0, sinceReview = 0;
+  var reviewQ = [];
+  var qtextEl = document.getElementById('qtext');
+  var optsEl = document.getElementById('opts');
+  var fbEl = document.getElementById('fb');
+  var nextEl = document.getElementById('nextbtn');
+  var statsEl = document.getElementById('stats');
+  var lvEl = document.getElementById('lvText');
+  var qnEl = document.getElementById('qnText');
+
+  function refill(){
+    var pool = LV[lv].slice();
+    while(pool.length){ queue.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+  }
+  function pick(){
+    if(!queue.length) refill();
+    cur = queue.shift();
+    sinceReview++;
+    if(reviewQ.length && sinceReview >= 3){ cur = reviewQ.shift(); sinceReview = 0; }
+    render();
+  }
+  function render(){
+    lvEl.textContent = 'レベル ' + lv;
+    qnEl.textContent = '問題 ' + (total + 1);
+    qtextEl.innerHTML = (cur.imp ? '<span class="dmark">★ だいじ</span> ' : '') + cur.q;
+    optsEl.innerHTML = '';
+    cur.o.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = t;
+      b.addEventListener('click', function(){ answer(i, b); });
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.className = 'nextbtn';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  function answer(i, btn){
+    var correct = (i === cur.a);
+    var buttons = optsEl.querySelectorAll('.opt');
+    buttons.forEach(function(b){ b.disabled = true; });
+    buttons[cur.a].classList.add('correct');
+    if(!correct) btn.classList.add('wrong');
+    fbEl.className = 'fb show ' + (correct ? 'ok' : 'ng');
+    fbEl.innerHTML = '<b>' + (correct ? 'せいかい！' : 'おしい！') + '</b> ' + cur.e;
+    total++;
+    if(correct){ ok++; lv = Math.min(5, lv + 1); }
+    else { reviewQ.push(cur); }
+    nextEl.className = 'nextbtn show';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  nextEl.addEventListener('click', function(){ pick(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 20, behavior:'smooth'}); });
+
+  refill();
+  pick();
+})();
+</script>
+</body>
+</html>

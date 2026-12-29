@@ -9,29 +9,79 @@
 body{margin:0;background:#FAF6EE;color:#26252B;font-family:"Zen Maru Gothic",sans-serif;line-height:1.7}
 main{max-width:640px;margin:0 auto;padding:48px 20px}
 h1{font-size:40px;margin:0 0 4px;letter-spacing:.04em}
-p{color:#6B6870;margin:0 0 28px}
+p.sub{color:#6B6870;margin:0 0 20px}
+nav.grade{display:flex;gap:8px;margin:0 0 26px}
+nav.grade button{flex:1;font:inherit;font-size:15px;font-weight:700;color:#6B6870;background:#fff;border:1.5px solid #E4DCCD;border-radius:99px;padding:9px 0;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+nav.grade button:hover{border-color:#0F7B6C;color:#0F7B6C}
+nav.grade button.on{background:#0F7B6C;border-color:#0F7B6C;color:#fff}
 a.unit{display:block;text-decoration:none;color:inherit;background:#fff;border:1.5px solid #26252B;border-radius:16px;padding:18px 20px;box-shadow:5px 5px 0 #26252B;transition:transform .15s;margin-bottom:18px}
 a.unit:hover{transform:translate(-2px,-2px)}
 a.unit:focus-visible{outline:3px solid #0F7B6C;outline-offset:3px}
 .tag{font-size:13px;font-weight:700;color:#0F7B6C;letter-spacing:.12em}
 .ttl{font-size:22px;font-weight:700}
 .d{font-size:14px;color:#6B6870}
+div.unit{display:block;background:#F3EDE1;border:1.5px dashed #C9C0AE;border-radius:16px;padding:18px 20px;margin-bottom:18px;color:#A09A8E}
+div.unit .tag{color:#A79E8E}
+div.unit .d{color:#A79E8E}
 a.unit.boss{background:#1D1A2B;color:#fff;margin-top:30px}
 a.unit.boss .tag{color:#F6C744}
 a.unit.boss .d{color:#CFC8E6}
+.units[hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
   <h1>kagayaki</h1>
-  <p>学習用シリーズ</p>
-  <a class="unit" href="rika/"><div class="tag">rika ・ 理科</div><div class="ttl">化学式・電気れんしゅう帳</div><div class="d">元素記号・化学式・化学反応式、電気回路と電気の計算式をおぼえて、クイズで確かめよう</div></a>
-  <a class="unit" href="sugaku/"><div class="tag">sugaku ・ 数学</div><div class="ttl">図形れんしゅう帳</div><div class="d">角度の計算・合同の条件・二等辺三角形・証明をおぼえて、クイズで確かめよう</div></a>
-  <a class="unit" href="chiri/"><div class="tag">chiri ・ 社会</div><div class="ttl">地理れんしゅう帳</div><div class="d">東日本・西日本の地理（都道府県所在地・地形・気候・産業など）をおぼえて、クイズで確かめよう</div></a>
-  <a class="unit" href="rekishi/"><div class="tag">rekishi ・ 社会</div><div class="ttl">歴史れんしゅう帳</div><div class="d">古代から近代までの歴史をおぼえて、クイズで確かめよう</div></a>
-  <a class="unit" href="eigo/"><div class="tag">eigo ・ 英語</div><div class="ttl">英語れんしゅう帳</div><div class="d">中2の単語・文法・熟語をおぼえて、クイズで確かめよう</div></a>
-  <a class="unit" href="kokugo/"><div class="tag">kokugo ・ 国語</div><div class="ttl">国語 古典れんしゅう帳</div><div class="d">中2の古文・和歌・漢文をおぼえて、クイズで確かめよう</div></a>
+  <p class="sub">学年をえらんで、教科をえらぼう</p>
+
+  <nav class="grade" id="gradeBar">
+    <button type="button" data-g="1">中1</button>
+    <button type="button" data-g="2" class="on">中2</button>
+    <button type="button" data-g="3">中3</button>
+  </nav>
+
+  <div class="units" data-g="1" hidden>
+    <a class="unit" href="sugaku/g1/"><div class="tag">sugaku ・ 数学</div><div class="ttl">図形れんしゅう帳</div><div class="d">中1の図形（平面図形・空間図形）をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="rika/g1/"><div class="tag">rika ・ 理科</div><div class="ttl">理科れんしゅう帳</div><div class="d">中1の理科（身近な生物・物質のすがた・光と音・力）をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="chiri/g1/"><div class="tag">chiri ・ 社会</div><div class="ttl">地理れんしゅう帳</div><div class="d">中1の地理（世界のすがた・気候・日本のすがた）をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="eigo/g1/"><div class="tag">eigo ・ 英語</div><div class="ttl">英語れんしゅう帳</div><div class="d">中1の英語（be動詞・一般動詞・疑問詞・現在進行形）をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="kokugo/g1/"><div class="tag">kokugo ・ 国語</div><div class="ttl">国語れんしゅう帳</div><div class="d">中1の国語（漢字・文法・読解・ことばのきまり）をおぼえて、クイズで確かめよう</div></a>
+  </div>
+
+  <div class="units" data-g="2">
+    <a class="unit" href="rika/g2/"><div class="tag">rika ・ 理科</div><div class="ttl">化学式れんしゅう帳</div><div class="d">元素記号・化学式・化学反応式をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="sugaku/g2/"><div class="tag">sugaku ・ 数学</div><div class="ttl">図形れんしゅう帳</div><div class="d">角度の計算と合同の条件をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="chiri/g2/"><div class="tag">chiri ・ 社会</div><div class="ttl">地理れんしゅう帳</div><div class="d">東日本・西日本の地理（都道府県所在地・地形・気候・産業など）をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="rekishi/"><div class="tag">rekishi ・ 社会</div><div class="ttl">歴史れんしゅう帳</div><div class="d">古代から近代までの歴史をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="eigo/g2/"><div class="tag">eigo ・ 英語</div><div class="ttl">英語れんしゅう帳</div><div class="d">中2の単語・文法・熟語をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="kokugo/g2/"><div class="tag">kokugo ・ 国語</div><div class="ttl">国語 古典れんしゅう帳</div><div class="d">中2の古文・和歌・漢文をおぼえて、クイズで確かめよう</div></a>
+  </div>
+
+  <div class="units" data-g="3" hidden>
+    <a class="unit" href="sugaku/g3/"><div class="tag">sugaku ・ 数学</div><div class="ttl">図形れんしゅう帳</div><div class="d">中3の図形（相似・円周角・三平方の定理）をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="rika/g3/"><div class="tag">rika ・ 理科</div><div class="ttl">理科れんしゅう帳</div><div class="d">中3の理科（運動とエネルギー・生命の連続性・化学変化とイオン・天体）をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="koumin/g3/"><div class="tag">koumin ・ 社会</div><div class="ttl">公民れんしゅう帳</div><div class="d">中3の公民（日本国憲法・基本的人権・選挙と三権分立・経済と国際社会）をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="eigo/g3/"><div class="tag">eigo ・ 英語</div><div class="ttl">英語れんしゅう帳</div><div class="d">中3の英語（受動態・現在完了・関係代名詞・分詞）をおぼえて、クイズで確かめよう</div></a>
+    <a class="unit" href="kokugo/g3/"><div class="tag">kokugo ・ 国語</div><div class="ttl">国語れんしゅう帳</div><div class="d">中3の国語（古文・漢文・古典文法・現代文の読解）をおぼえて、クイズで確かめよう</div></a>
+  </div>
+
   <a class="unit boss" href="boss/"><div class="tag">boss ・ 5教科</div><div class="ttl">👺 ボス戦モード</div><div class="d">5教科からランダムで10問。1問でもまちがえたら、べらんめえ大将に強制終了されるぞ！</div></a>
 </main>
+<script>
+(function(){
+  var btns = document.querySelectorAll('#gradeBar button');
+  var units = document.querySelectorAll('.units');
+  function apply(g){
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-g') === String(g)); });
+    units.forEach(function(u){ u.hidden = (u.getAttribute('data-g') !== String(g)); });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){ apply(Number(b.getAttribute('data-g'))); });
+  });
+  var h = location.hash;
+  if(h === '#g1') apply(1);
+  else if(h === '#g3') apply(3);
+})();
+</script>
 </body>
 </html>

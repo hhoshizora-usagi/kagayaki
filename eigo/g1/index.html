@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英語れんしゅう帳 中1 〜be動詞・一般動詞・疑問詞〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F3EDE1; --ink:#26252B; --muted:#6B6870; --line:#E4DCCD;
+  --accent:#C2703A; --accent-ink:#8E4E22; --accent-soft:#F5E3D5;
+  --bad:#C24E37; --bad-soft:#F8E2DA; --marker:#F6D873;
+  --radius:14px;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --num:"Atkinson Hyperlegible","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 34px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-family:var(--num);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,6.5vw,38px);line-height:1.3;margin:6px 0 4px;font-weight:700}
+h1 .mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.hero-num{font-family:var(--num);font-weight:700;font-size:clamp(40px,11vw,64px);line-height:1.15;color:var(--accent);margin:16px 0 0}
+.hero-cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(250,246,238,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:18px -18px 0;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.sub::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+nav.sub a:hover{border-color:var(--accent);color:var(--accent-ink)}
+section.block{padding:32px 0 8px;scroll-margin-top:60px}
+h2{font-size:23px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--num);color:var(--accent);font-size:18px}
+.sec-lead{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmark{font-size:12px;font-weight:700;color:#8A5B00;background:var(--marker);border-radius:99px;padding:2px 10px}
+.formula{font-family:var(--num);font-weight:700;font-size:19px;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:10px;padding:10px 14px;margin:10px 0}
+.hl{background:linear-gradient(transparent 60%,var(--marker) 60%);font-weight:700}
+.ex{font-size:15px;color:var(--muted);background:var(--paper-2);border-radius:10px;padding:9px 13px;margin-top:10px}
+.ex b{color:var(--ink)}
+.qbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:16px;margin-bottom:10px;transition:all .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt.correct{border-color:#2E8B57;background:#E7F4EC;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E7F4EC;border:1.5px solid #2E8B57}
+.fb.ng{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nextbtn{margin-top:14px;width:100%;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:14px;font-size:16px;display:none}
+.nextbtn.show{display:block}
+.stats{font-family:var(--num);color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+footer{padding:30px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">eigo ・ 中学1年</div>
+    <h1><span class="mk">英語</span>れんしゅう帳</h1>
+    <p class="lead">be動詞・一般動詞・疑問詞・現在進行形。英語の土台を作ろう。</p>
+    <div class="hero-num">am / is / are</div>
+    <p class="hero-cap">＝ be動詞の3つ</p>
+  </div>
+</header>
+
+<nav class="sub">
+  <a href="#be">be動詞</a>
+  <a href="#gen">一般動詞</a>
+  <a href="#wh">疑問詞</a>
+  <a href="#ing">命令文・進行形</a>
+  <a href="#quiz">クイズ</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="be">
+  <h2><span class="no">01</span>be動詞</h2>
+  <p class="sec-lead">「〜です」を表す be動詞。主語によって形が変わるところがポイント。</p>
+  <div class="card">
+    <h3>am / is / are の使い分け <span class="dmark">★だいじ</span></h3>
+    <div class="formula">I am ／ you are ／ he she it is ／ we they are</div>
+    <p>主語が「私」なら <span class="hl">am</span>、1人・1つのものなら <span class="hl">is</span>、それ以外は <span class="hl">are</span>。
+    短縮形は I am → <span class="hl">I'm</span>、he is → <span class="hl">he's</span>、they are → <span class="hl">they're</span>。</p>
+    <div class="ex">例：I am a student.（私は学生です）／ He is a teacher.（彼は先生です）</div>
+  </div>
+  <div class="card">
+    <h3>be動詞の否定文 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">am / is / are ＋ not</div>
+    <p><span class="hl">not</span>を be動詞のすぐ後ろにつける。短縮形は isn't / aren't、I am not は <span class="hl">I'm not</span>（am'n't はないよ）。</p>
+    <div class="ex">例：I am not a teacher. ／ She isn't from Chiba.</div>
+  </div>
+  <div class="card">
+    <h3>be動詞の疑問文 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">Am / Is / Are ＋主語〜?</div>
+    <p>be動詞を<span class="hl">文の最初</span>に持ってくると疑問文になる。答えるときは、
+    <span class="hl">Are you 〜?</span> には am/is/are で答えるよ。</p>
+    <div class="ex">例：Are you a student? — Yes, I am. / No, I'm not.<br>Is he tall? — Yes, he is. / No, he isn't.</div>
+  </div>
+</section>
+
+<section class="block" id="gen">
+  <h2><span class="no">02</span>一般動詞</h2>
+  <p class="sec-lead">「〜する」を表す動詞。否定文・疑問文の作り方が be動詞とちがうよ。</p>
+  <div class="card">
+    <h3>一般動詞の否定文 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">do not (don't) / does not (doesn't) ＋動詞の原形</div>
+    <p>主語が he・she・it（三人称単数）のときは <span class="hl">doesn't</span>、それ以外は <span class="hl">don't</span>。
+  どっちのときも、あとの動詞は<span class="hl">原形</span>に戻すよ。</p>
+    <div class="ex">例：I don't play tennis. ／ He doesn't play tennis.（plays ではなく play）</div>
+  </div>
+  <div class="card">
+    <h3>一般動詞の疑問文 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">Do / Does ＋主語＋動詞の原形〜?</div>
+    <p>答えるときは do / does で答えるよ。</p>
+    <div class="ex">例：Do you like music? — Yes, I do. / No, I don't.<br>Does she play tennis? — Yes, she does. / No, she doesn't.</div>
+  </div>
+  <div class="card">
+    <h3>三人称単数現在形（三単現） <span class="dmark">★だいじ</span></h3>
+    <p>主語が he・she・it などのとき、一般動詞の後ろに <span class="hl">-s / -es</span> がつくよ。</p>
+    <div class="ex">play → play<b>s</b> ／ study → stud<b>ies</b>（子音＋yは y→ies） ／ go・do・watch → go<b>es</b>・do<b>es</b>・watch<b>es</b>（o・s・x・ch・sh で終わるものは es） ／ have → <b>has</b>（特別）</div>
+  </div>
+</section>
+
+<section class="block" id="wh">
+  <h2><span class="no">03</span>疑問詞</h2>
+  <p class="sec-lead">「何？だれ？どこ？」を聞く語。答える内容が問の語に対応するよ。</p>
+  <div class="card">
+    <h3>主な疑問詞 <span class="dmark">★だいじ</span></h3>
+    <div class="ex"><b>What</b>（何）／ <b>Who</b>（だれ）／ <b>Where</b>（どこで・どこに）／ <b>When</b>（いつ）／ <b>Whose</b>（だれの）／ <b>Which</b>（どちら）／ <b>How</b>（どのように・どう）</div>
+  </div>
+  <div class="card">
+    <h3>How の使い方 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">How many ＋数えられる名詞の複数形 ／ How old ＋人</div>
+    <p><span class="hl">How many</span> は「いくつの」、<span class="hl">How old</span> は「何歳」の意味。</p>
+    <div class="ex">例：How many books do you have? ／ How old are you?</div>
+  </div>
+  <div class="card">
+    <h3>疑問詞の語順</h3>
+    <p>疑問詞を文の最初に置いて、be動詞やdo/doesを動詞の前に出すと、こんな形になるよ：</p>
+    <div class="ex">例：Where <b>do</b> you live? ／ When <b>is</b> your birthday? ／ Who <b>made</b> this?</div>
+  </div>
+</section>
+
+<section class="block" id="ing">
+  <h2><span class="no">04</span>命令文・現在進行形</h2>
+  <p class="sec-lead">「〜しなさい」と「今〜している」。両方よく出るよ。</p>
+  <div class="card">
+    <h3>命令文 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">動詞の原形で始める ／ Don't ＋動詞の原形</div>
+    <p>「〜しなさい」は主語をおいて、<span class="hl">動詞の原形</span>で文を始める。「〜してはいけない」は <span class="hl">Don't</span> を最初につけるよ。</p>
+    <div class="ex">例：Open the window.（窓を開けなさい）／ Don't run here.（ここで走ってはいけない）</div>
+  </div>
+  <div class="card">
+    <h3>現在進行形 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">be動詞（am/is/are）＋ 動詞のing形</div>
+    <p><span class="hl">「今〜している最中」</span>を表す形。現在進行形の否定文は be動詞の后ろに not をつけ、疑問文では be動詞を文の最初にするよ。</p>
+    <div class="ex">例：She is reading a book.（彼女は本を読んでいます）／ She is not reading.（読んでいない）／ Is she reading? — Yes, she is.</div>
+  </div>
+  <div class="card">
+    <h3>-ing 形の作り方 <span class="dmark">★だいじ</span></h3>
+    <div class="ex">ふつうは -ing をつける：play → play<b>ing</b><br>末尾が e で終わるものは e をとる：write → writ<b>ing</b>、make → mak<b>ing</b><br>「短母音＋子音」で終わるものは子音を重ねる：run → run<b>ning</b>、swim → swim<b>ming</b></div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <h2><span class="no">05</span>クイズ</h2>
+  <p class="sec-lead">★だいじの公式を多めに出して、正解するほどレベルが上がっていくよ。</p>
+  <div class="qbox">
+    <div class="qmeta"><span id="lvText">レベル 1</span><span id="qnText">問題 1</span></div>
+    <p class="qtext" id="qtext">読み込み中…</p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="nextbtn" id="nextbtn" type="button">つぎの問題へ</button>
+    <div class="stats" id="stats">正解 0 / 0</div>
+  </div>
+</section>
+
+</div>
+
+<footer>英語れんしゅう帳 ／ 中学1年</footer>
+
+<script>
+(function(){
+  var LV = {
+    1: [
+      {q:'主語が「I」のとき、be動詞は？', o:['am','is','are','be'], a:0, imp:true, e:'主語がIならbe動詞はam。'},
+      {q:'主語が「he」のとき、be動詞は？', o:['is','am','are','does'], a:0, imp:true, e:'he・she・it には is を使うよ。'},
+      {q:'「私は学生です」を英語にすると？', o:['I am a student.','I is a student.','I are a student.','Am I a student.'], a:0, e:'I には am を使う。'},
+      {q:'be動詞の短縮形「I am」は？', o:["I'm",'Im','Iam','I amn'], a:0, e:"I am → I'm だよ。"},
+      {q:'be動詞の否定文は、どこに not を入れる？', o:['be動詞のすぐ後ろ','文の最後','いちばん前','動詞のすぐ前'], a:0, imp:true, e:'be動詞のすぐ後ろに not をつける。'}
+    ],
+    2: [
+      {q:'「He is」の短縮形は？', o:["he's",'hes','heis','he is\''], a:0, e:"he is → he's。"},
+      {q:'be動詞の疑問文はどう作る？', o:['be動詞を文の最初に出す','not をつける','動詞を原形にする','文の最後に ? をつけるだけ'], a:0, imp:true, e:'be動詞を文の最初に持っていくよ。'},
+      {q:'「彼女は先生ではありません」を英語にすると？', o:["She isn't a teacher.",'She don\'t a teacher.','She not is a teacher.','She isn\'t teacher'], a:0, e:'is に not をつけて isnt になる。'},
+      {q:'一般動詞の否定文で、he が主語のとき使うのは？', o:["doesn't","don't",'not','isn\'t'], a:0, imp:true, e:'三人称単数には doesnt を使う。'},
+      {q:'「私はテニスをしません」を英語にすると？', o:["I don't play tennis.",'I not play tennis.'], a:0, e:'I には dont を使うよ。'}
+    ],
+    3: [
+      {q:'「何？」を聞く疑問詞は？', o:['What','Who','Where','When'], a:0, e:'What は「何」。'},
+      {q:'「どこ？」を聞く疑問詞は？', o:['Where','What','Who','How'], a:0, e:'Where は「どこ」。'},
+      {q:'「だれ？」を聞く疑問詞は？', o:['Who','What','Whose','Which'], a:0, e:'Who は「だれ」。'},
+      {q:'「いくつ？」を聞く形は？', o:['How many','How old','How long','How much'], a:0, imp:true, e:'How manyは「いくつ」。'},
+      {q:'study の三人称単数現在形は？', o:['studies','studys','studyes','studing'], a:0, imp:true, e:'子音＋y は y を i にして es をつける。'}
+    ],
+    4: [
+      {q:'「窓を開けなさい」を英語にすると？', o:['Open the window.','You open the window.','Don\'t open the window.','Opens the window.'], a:0, e:'命令文は動詞の原形で始める。'},
+      {q:'「ここで走ってはいけない」を英語にすると？', o:["Don't run here.",'Not run here.','No run here.','Doesn\'t run here.'], a:0, e:'禁止の命令文は Dont ＋ 原形。'},
+      {q:'現在進行形の作り方は？', o:['be動詞 ＋ 動詞のing形','動詞のing形だけ','do ＋ 動詞のing形','have ＋ 動詞のing形'], a:0, imp:true, e:'am/is/are ＋ -ing が現在進行形。'},
+      {q:'make の -ing 形は？', o:['making','makeing','makking','makes'], a:0, e:'e で終わるものは e をとって -ing。'},
+      {q:'run の -ing 形は？', o:['running','runing','runng','runsing'], a:0, e:'短母音＋子音なので子音を重ねる。'}
+    ],
+    5: [
+      {q:'「彼はピアノを弾けますか」に近い形は？', o:['Does he play the piano?','Do he play the piano?','Is he play the piano?','He play the piano?'], a:0, e:'三人称単数には Does を使う。'},
+      {q:'Does she 〜? に「はい」と答えるのは？', o:['Yes, she does.','Yes, she do.','Yes, she is.','Yes, she does. she not.'], a:0, imp:true, e:'Does で聞いたら does で答える。'},
+      {q:'「今彼女は本を読んでいます」を英语にすると？', o:['She is reading a book.','She reading a book.','She reads a book (今).','She is read a book.'], a:0, e:'現在進行形は be動詞＋-ing。'},
+      {q:'swim の -ing 形は？', o:['swimming','swiming','swimning','swimmer'], a:0, imp:true, e:'短母音＋子音なので m を重ねる。'},
+      {q:'have の三人称単数現在形は？', o:['has','haves','haves','haven'], a:0, imp:true, e:'have だけは特別に has になる。'}
+    ]
+  };
+  var lv = 1, queue = [], cur = null, total = 0, ok = 0, sinceReview = 0;
+  var reviewQ = [];
+  var qtextEl = document.getElementById('qtext');
+  var optsEl = document.getElementById('opts');
+  var fbEl = document.getElementById('fb');
+  var nextEl = document.getElementById('nextbtn');
+  var statsEl = document.getElementById('stats');
+  var lvEl = document.getElementById('lvText');
+  var qnEl = document.getElementById('qnText');
+
+  function refill(){
+    var pool = LV[lv].slice();
+    while(pool.length){ queue.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+  }
+  function pick(){
+    if(!queue.length) refill();
+    cur = queue.shift();
+    sinceReview++;
+    if(reviewQ.length && sinceReview >= 3){ cur = reviewQ.shift(); sinceReview = 0; }
+    render();
+  }
+  function render(){
+    lvEl.textContent = 'レベル ' + lv;
+    qnEl.textContent = '問題 ' + (total + 1);
+    qtextEl.innerHTML = (cur.imp ? '<span class="dmark">★ だいじ</span> ' : '') + cur.q;
+    optsEl.innerHTML = '';
+    cur.o.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = t;
+      b.addEventListener('click', function(){ answer(i, b); });
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.className = 'nextbtn';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  function answer(i, btn){
+    var correct = (i === cur.a);
+    var buttons = optsEl.querySelectorAll('.opt');
+    buttons.forEach(function(b){ b.disabled = true; });
+    buttons[cur.a].classList.add('correct');
+    if(!correct) btn.classList.add('wrong');
+    fbEl.className = 'fb show ' + (correct ? 'ok' : 'ng');
+    fbEl.innerHTML = '<b>' + (correct ? 'せいかい！' : 'おしい！') + '</b> ' + cur.e;
+    total++;
+    if(correct){ ok++; lv = Math.min(5, lv + 1); }
+    else { reviewQ.push(cur); }
+    nextEl.className = 'nextbtn show';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  nextEl.addEventListener('click', function(){ pick(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 20, behavior:'smooth'}); });
+
+  refill();
+  pick();
+})();
+</script>
+</body>
+</html>

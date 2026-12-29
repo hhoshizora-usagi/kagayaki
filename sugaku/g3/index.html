@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>図形れんしゅう帳 中3 〜相似・円周角・三平方の定理〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F3EDE1; --ink:#26252B; --muted:#6B6870; --line:#E4DCCD;
+  --accent:#2F6FB0; --accent-ink:#1E4F82; --accent-soft:#DCE8F4;
+  --bad:#C24E37; --bad-soft:#F8E2DA; --marker:#F6D873;
+  --radius:14px;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --num:"Atkinson Hyperlegible","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 34px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-family:var(--num);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,6.5vw,38px);line-height:1.3;margin:6px 0 4px;font-weight:700}
+h1 .mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.hero-num{font-family:var(--num);font-weight:700;font-size:clamp(38px,11vw,64px);line-height:1.15;color:var(--accent);margin:16px 0 0}
+.hero-cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(250,246,238,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:18px -18px 0;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.sub::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+nav.sub a:hover{border-color:var(--accent);color:var(--accent-ink)}
+section.block{padding:32px 0 8px;scroll-margin-top:60px}
+h2{font-size:23px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--num);color:var(--accent);font-size:18px}
+.sec-lead{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmark{font-size:12px;font-weight:700;color:#8A5B00;background:var(--marker);border-radius:99px;padding:2px 10px}
+.formula{font-family:var(--num);font-weight:700;font-size:20px;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:10px;padding:10px 14px;margin:10px 0}
+.hl{background:linear-gradient(transparent 60%,var(--marker) 60%);font-weight:700}
+.ex{font-size:15px;color:var(--muted);background:var(--paper-2);border-radius:10px;padding:9px 13px;margin-top:10px}
+.ex b{color:var(--ink)}
+ul.cond{list-style:none;margin:10px 0 0;padding:0}
+ul.cond li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+ul.cond li:first-child{border-top:none}
+ul.cond .tag{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--num);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:4px}
+ul.cond .d{display:block;font-size:13px;color:var(--muted);font-weight:400}
+.qbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:16px;margin-bottom:10px;transition:all .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt.correct{border-color:#2E8B57;background:#E7F4EC;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E7F4EC;border:1.5px solid #2E8B57}
+.fb.ng{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nextbtn{margin-top:14px;width:100%;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:14px;font-size:16px;display:none}
+.nextbtn.show{display:block}
+.stats{font-family:var(--num);color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+footer{padding:30px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">sugaku ・ 中学3年</div>
+    <h1><span class="mk">図形</span>れんしゅう帳</h1>
+    <p class="lead">相似・円周角・三平方の定理。おぼえる → クイズで確かめる。</p>
+    <div class="hero-num">a²＋b²＝c²</div>
+    <p class="hero-cap">＝ 三平方の定理</p>
+  </div>
+</header>
+
+<nav class="sub">
+  <a href="#sim">相似</a>
+  <a href="#ratio">平行線と線分の比</a>
+  <a href="#cir">円周角</a>
+  <a href="#tri">三平方の定理</a>
+  <a href="#quiz">クイズ</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="sim">
+  <h2><span class="no">01</span>相似</h2>
+  <p class="sec-lead">相似＝形は同じで、大きさがちがう図形。比が大事だよ。</p>
+  <div class="card">
+    <h3>相似な図形 <span class="dmark">★だいじ</span></h3>
+    <p>1つの図形を拡大・縮小した図形が<span class="hl">相似</span>。対応する角はすべて等しく、対応する辺の比はすべて一定になる。この比を<span class="hl">相似比</span>というよ。</p>
+    <div class="ex">例：△ABC∽△DEF（相似比 2:1）→ AB:DE＝2:1</div>
+  </div>
+  <div class="card">
+    <h3>三角形の相似条件 <span class="dmark">★だいじ</span></h3>
+    <ul class="cond">
+      <li><span class="tag">1</span><div><b>3組の辺の比がそれぞれ等しい</b><span class="d">3つの辺すべてが同じ比</span></div></li>
+      <li><span class="tag">2</span><div><b>2組の辺の比と、その間の角がそれぞれ等しい</b><span class="d">2辺と、はさむ1つの角</span></div></li>
+      <li><span class="tag">3</span><div><b>2組の角がそれぞれ等しい</b><span class="d">2つの角が等しければ相似</span></div></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>相似比と面積比・体積比 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">相似比 m:n → 面積比 m²:n²</div>
+    <div class="formula">相似比 m:n → 体積比 m³:n³</div>
+    <div class="ex">例：相似比 2:3 → 面積比 4:9、体積比 8:27</div>
+  </div>
+</section>
+
+<section class="block" id="ratio">
+  <h2><span class="no">02</span>平行線と線分の比</h2>
+  <p class="sec-lead">相似を応用したおけた。比で辺の長さを求めるよ。</p>
+  <div class="card">
+    <h3>平行線と線分の比 <span class="dmark">★だいじ</span></h3>
+    <p>△ABC の辺AB・AC上に、BC に平行な直線DEをひくと、次の比になるよ。</p>
+    <div class="formula">AD:DB ＝ AE:EC</div>
+    <div class="ex">例：AD＝4、DB＝6、AE＝6 なら EC＝9</div>
+  </div>
+  <div class="card">
+    <h3>中点連結定理 <span class="dmark">★だいじ</span></h3>
+    <p>△ABC で、辺AB・ACのそれぞれ中点をD・Eとすると、</p>
+    <div class="formula">DE ∥ BC、DE ＝ BC × 1/2</div>
+    <div class="ex">例：BC＝10cm なら DE＝5cm</div>
+  </div>
+</section>
+
+<section class="block" id="cir">
+  <h2><span class="no">03</span>円周角</h2>
+  <p class="sec-lead">同じ弧に対する円周角は、いつも等しい。これを中心に出すよ。</p>
+  <div class="card">
+    <h3>円周角の定理 <span class="dmark">★だいじ</span></h3>
+    <p>同じ弧に対する<span class="hl">円周角は等しい</span>。そして、円周角は中心角のちょうど半分になるよ。</p>
+    <div class="formula">円周角 ＝ 中心角 × 1/2</div>
+    <div class="ex">例：中心角 100° → 円周角 50°</div>
+  </div>
+  <div class="card">
+    <h3>直径に対する円周角 <span class="dmark">★だいじ</span></h3>
+    <p>直径に対する円周角は、いつも <span class="hl">90°</span> になるよ。</p>
+    <div class="ex">例：ABが直径なら ∠APB ＝ 90°</div>
+  </div>
+</section>
+
+<section class="block" id="tri">
+  <h2><span class="no">04</span>三平方の定理</h2>
+  <p class="sec-lead">直角三角形の辺の長さを求める、いちばん大事な定理だよ。</p>
+  <div class="card">
+    <h3>三平方の定理 <span class="dmark">★だいじ</span></h3>
+    <p>直角三角形で、斜辺（いちばん長い辺）を c、他の2つの辺を a・b とすると、</p>
+    <div class="formula">a² ＋ b² ＝ c²</div>
+    <div class="ex">例：a＝3、b＝4 なら c²＝9＋16＝25 → c＝5</div>
+  </div>
+  <div class="card">
+    <h3>特別な直角三角形 <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">30°・60°・90°</span> の三角形は、辺の比が 1:√3:2。<br><span class="hl">45°・45°・90°</span> の三角形は、辺の比が 1:1:√2。</p>
+    <div class="ex">例：斜辺 4cm の 45°三角形 → 残りの辺はすべて 2√2cm</div>
+  </div>
+  <div class="card">
+    <h3>直角三角形かどうかの判定</h3>
+    <p>3つの辺 a・b・c（cがいちばん長い）で <span class="hl">a²＋b²＝c²</span> が成り立つなら、それは直角三角形だよ。</p>
+    <div class="ex">例：5、12、13 → 25＋144＝169＝13² → 直角三角形</div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <h2><span class="no">05</span>クイズ</h2>
+  <p class="sec-lead">★だいじの公式を多めに出して、正解するほどレベルが上がっていくよ。</p>
+  <div class="qbox">
+    <div class="qmeta"><span id="lvText">レベル 1</span><span id="qnText">問題 1</span></div>
+    <p class="qtext" id="qtext">読み込み中…</p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="nextbtn" id="nextbtn" type="button">つぎの問題へ</button>
+    <div class="stats" id="stats">正解 0 / 0</div>
+  </div>
+</section>
+
+</div>
+
+<footer>図形れんしゅう帳 ／ 中学3年</footer>
+
+<script>
+(function(){
+  var LV = {
+    1: [
+      {q:'相似な図形で、対応する角はどうなる？', o:['すべて等しい','すべて2倍になる','すべてちがう','直角になる'], a:0, imp:true, e:'相似な図形は、対応する角がすべて等しい。'},
+      {q:'三角形の相似条件にあてはまるのは？', o:['2組の角がそれぞれ等しい','3組の角がそれぞれ等しい','1組の辺が等しい','内角の和が等しい'], a:0, imp:true, e:'2組の角が等しければ相似と言えるよ。'},
+      {q:'【公式】円周角は中心角の何分の1？', o:['1/2','1/3','1/4','2倍'], a:0, imp:true, e:'円周角＝中心角×1/2 だよ。'},
+      {q:'【公式】三平方の定理の式は？', o:['a²＋b²＝c²','a＋b＝c','a²−b²＝c²','a×b＝c²'], a:0, imp:true, e:'直角三角形ならa²＋b²＝c²（cは斜辺）。'},
+      {q:'中点連結定理で、DEはBCのどれくらい？', o:['1/2','1/3','同じ','2倍'], a:0, imp:true, e:'DE＝BC×1/2 で、DE∥BC。'}
+    ],
+    2: [
+      {q:'相似比 2:3 のとき、面積比は？', o:['4:9','2:3','8:27','3:2'], a:0, imp:true, e:'面積比は相似比の2乗で4:9。'},
+      {q:'相似比 2:3 のとき、体積比は？', o:['8:27','4:9','2:3','6:9'], a:0, imp:true, e:'体積比は相似比の3乗で8:27。'},
+      {q:'中心角100°のとき、円周角は？', o:['50°','100°','200°','25°'], a:0, e:'円周角＝中心角×1/2＝50°。'},
+      {q:'直径に対する円周角は？', o:['90°','180°','45°','60°'], a:0, imp:true, e:'直径に対する円周角はいつも90°。'},
+      {q:'a＝3、b＝4 の直角三角形で、c（斜辺）は？', o:['5','7','12','9'], a:0, e:'3²＋4²＝25 なので c＝5。'}
+    ],
+    3: [
+      {q:'AD:DB＝4:6、AE＝6 のとき、ECは？', o:['9','8','10','6'], a:0, e:'4:6＝6:9 だね。'},
+      {q:'BC＝10cm のとき、中点連結定理で DEは？', o:['5cm','10cm','20cm','3cm'], a:0, e:'DE＝BC×1/2＝5cm。'},
+      {q:'45°・45°・90°の直角三角形の辺の比は？', o:['1:1:√2','1:√3:2','1:2:3','2:3:4'], a:0, imp:true, e:'45°・45°・90° は1:1:√2。'},
+      {q:'30°・60°・90°の直角三角形の辺の比は？', o:['1:√3:2','1:1:√2','1:2:√3','2:3:4'], a:0, imp:true, e:'30°・60°・90° は1:√3:2。'},
+      {q:'【公式】相似比 m:n のとき、面積比は？', o:['m²:n²','m:n','m³:n³','m/2:n/2'], a:0, imp:true, e:'面積比は相似比の2乗。'}
+    ],
+    4: [
+      {q:'斜辺 4cm の45°・45°・90°三角形の、残りの辺は？', o:['2√2cm','2cm','4√2cm','√2cm'], a:0, e:'4÷√2＝2√2cm。'},
+      {q:'辺が 5・12・13 の三角形は？', o:['直角三角形','正三角形','二等辺三角形','三角形にならない'], a:0, e:'25＋144＝169＝13² なので直角三角形。'},
+      {q:'【公式】相似比 m:n のとき、体積比は？', o:['m³:n³','m²:n²','m:n','3m:3n'], a:0, imp:true, e:'体積比は相似比の3乗。'},
+      {q:'同じ弧に対する円周角は？', o:['いつも等しい','足すと180°','中心角と等しい','2倍になる'], a:0, imp:true, e:'同じ弧の円周角はいつも等しい。'},
+      {q:'斜辺 6cm・30°の直角三角形の、いちばん短い辺は？', o:['3cm','6cm','3√3cm','2cm'], a:0, e:'斜辺のちょうど1/2 で3cm。'}
+    ],
+    5: [
+      {q:'三角形の相似条件はいくつある？', o:['3つ','1つ','2つ','4つ'], a:0, e:'3組の辺、2組の辺と間の角、2組の角の3つ。'},
+      {q:'【公式】中点連結定理をことばで表すと？', o:['DEはBCに平行で、DE＝BC×1/2','DEはBCに垂直で、DE＝BC×1/3','DE＝BC','DEはBCに平行で、DE＝BC'], a:0, imp:true, e:'DEはBCに平行で、長さはBCの半分。'},
+      {q:'【公式】30°・60°・90°の三角形の比（短辺:長辺:斜辺）は？', o:['1:√3:2','1:1:√2','1:2:3','3:4:5'], a:0, imp:true, e:'1:√3:2 だよ。'},
+      {q:'【公式】45°・45°・90°の三角形の比（辺:辺:斜辺）は？', o:['1:1:√2','1:√3:2','1:1:1','2:2:3'], a:0, imp:true, e:'1:1:√2 だよ。'},
+      {q:'平行線と線分の比で、AD:DB＝AE:□ の□にあてはまるのは？', o:['EC','ED','BC','AC'], a:0, imp:true, e:'AD:DB＝AE:EC だよ。'}
+    ]
+  };
+  var lv = 1, queue = [], cur = null, total = 0, ok = 0, sinceReview = 0;
+  var reviewQ = [];
+  var qtextEl = document.getElementById('qtext');
+  var optsEl = document.getElementById('opts');
+  var fbEl = document.getElementById('fb');
+  var nextEl = document.getElementById('nextbtn');
+  var statsEl = document.getElementById('stats');
+  var lvEl = document.getElementById('lvText');
+  var qnEl = document.getElementById('qnText');
+
+  function refill(){
+    var pool = LV[lv].slice();
+    while(pool.length){ queue.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+  }
+  function pick(){
+    if(!queue.length) refill();
+    cur = queue.shift();
+    sinceReview++;
+    if(reviewQ.length && sinceReview >= 3){ cur = reviewQ.shift(); sinceReview = 0; }
+    render();
+  }
+  function render(){
+    lvEl.textContent = 'レベル ' + lv;
+    qnEl.textContent = '問題 ' + (total + 1);
+    qtextEl.innerHTML = (cur.imp ? '<span class="dmark">★ だいじ</span> ' : '') + cur.q;
+    optsEl.innerHTML = '';
+    cur.o.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = t;
+      b.addEventListener('click', function(){ answer(i, b); });
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.className = 'nextbtn';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  function answer(i, btn){
+    var correct = (i === cur.a);
+    var buttons = optsEl.querySelectorAll('.opt');
+    buttons.forEach(function(b){ b.disabled = true; });
+    buttons[cur.a].classList.add('correct');
+    if(!correct) btn.classList.add('wrong');
+    fbEl.className = 'fb show ' + (correct ? 'ok' : 'ng');
+    fbEl.innerHTML = '<b>' + (correct ? 'せいかい！' : 'おしい！') + '</b> ' + cur.e;
+    total++;
+    if(correct){ ok++; lv = Math.min(5, lv + 1); }
+    else { reviewQ.push(cur); }
+    nextEl.className = 'nextbtn show';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  nextEl.addEventListener('click', function(){ pick(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 20, behavior:'smooth'}); });
+
+  refill();
+  pick();
+})();
+</script>
+</body>
+</html>

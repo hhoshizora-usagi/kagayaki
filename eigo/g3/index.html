@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英語れんしゅう帳 中3 〜受動態・現在完了・関係代名詞〜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EE; --paper-2:#F3EDE1; --ink:#26252B; --muted:#6B6870; --line:#E4DCCD;
+  --accent:#C2703A; --accent-ink:#8E4E22; --accent-soft:#F5E3D5;
+  --bad:#C24E37; --bad-soft:#F8E2DA; --marker:#F6D873;
+  --radius:14px;
+  --jp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --num:"Atkinson Hyperlegible","Zen Maru Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:17px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  background-image:linear-gradient(var(--paper-2) 1px,transparent 1px);background-size:100% 34px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.num{font-family:var(--num);font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 10px}
+.eyebrow{font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,6.5vw,38px);line-height:1.3;margin:6px 0 4px;font-weight:700}
+h1 .mk{background:linear-gradient(transparent 62%,var(--marker) 62%)}
+.lead{color:var(--muted);margin:0;font-size:15px}
+.hero-num{font-family:var(--num);font-weight:700;font-size:clamp(34px,9.5vw,56px);line-height:1.15;color:var(--accent);margin:16px 0 0}
+.hero-cap{font-size:14px;color:var(--muted);margin:2px 0 0}
+nav.sub{position:sticky;top:0;z-index:5;background:rgba(250,246,238,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin:18px -18px 0;padding:10px 18px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav.sub::-webkit-scrollbar{display:none}
+nav.sub a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:6px 14px;border:1.5px solid var(--line);border-radius:99px;background:#fff}
+nav.sub a:hover{border-color:var(--accent);color:var(--accent-ink)}
+section.block{padding:32px 0 8px;scroll-margin-top:60px}
+h2{font-size:23px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--num);color:var(--accent);font-size:18px}
+.sec-lead{color:var(--muted);font-size:15px;margin:0 0 16px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:0 0 12px}
+.card h3{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmark{font-size:12px;font-weight:700;color:#8A5B00;background:var(--marker);border-radius:99px;padding:2px 10px}
+.formula{font-family:var(--num);font-weight:700;font-size:19px;color:var(--accent-ink);background:var(--accent-soft);
+  border-radius:10px;padding:10px 14px;margin:10px 0}
+.hl{background:linear-gradient(transparent 60%,var(--marker) 60%);font-weight:700}
+.ex{font-size:15px;color:var(--muted);background:var(--paper-2);border-radius:10px;padding:9px 13px;margin-top:10px}
+.ex b{color:var(--ink)}
+.qbox{background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:20px;margin-top:16px}
+.qmeta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.qtext{font-size:19px;font-weight:700;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;
+  padding:13px 16px;font-size:16px;margin-bottom:10px;transition:all .15s}
+.opt:hover{border-color:var(--accent);background:#fff}
+.opt.correct{border-color:#2E8B57;background:#E7F4EC;font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E7F4EC;border:1.5px solid #2E8B57}
+.fb.ng{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.nextbtn{margin-top:14px;width:100%;border:none;background:var(--accent);color:#fff;font-weight:700;border-radius:12px;padding:14px;font-size:16px;display:none}
+.nextbtn.show{display:block}
+.stats{font-family:var(--num);color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+footer{padding:30px 0 10px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">eigo ・ 中学3年</div>
+    <h1><span class="mk">英語</span>れんしゅう帳</h1>
+    <p class="lead">受動態・現在完了・関係代名詞・分詞。中学英語の仕上げだよ。</p>
+    <div class="hero-num">be ＋ 過去分詞</div>
+    <p class="hero-cap">＝ 受動態（受け身）の形</p>
+  </div>
+</header>
+
+<nav class="sub">
+  <a href="#passive">受動態</a>
+  <a href="#perfect">現在完了</a>
+  <a href="#rel">関係代名詞</a>
+  <a href="#part">分詞・間接疑問文</a>
+  <a href="#quiz">クイズ</a>
+</nav>
+
+<div class="wrap">
+
+<section class="block" id="passive">
+  <h2><span class="no">01</span>受動態（受け身）</h2>
+  <p class="sec-lead">「〜される」を表す形。過去分詞をセットでおぼえよう。</p>
+  <div class="card">
+    <h3>受動態の作り方 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">be動詞（am/is/are/was/were）＋ 過去分詞</div>
+    <p>「〜される」という意味になる形。<span class="hl">動作をした人</span>を表したいときは、後ろに <span class="hl">by ……</span> をつけるよ。</p>
+    <div class="ex">例：This book is read by many people. （この本は多くの人に読まれています）<br>過去の場合は be動詞を was / were にする：The window was broken.</div>
+  </div>
+  <div class="card">
+    <h3>受動態の否定文・疑問文 <span class="dmark">★だいじ</span></h3>
+    <p>否定文は <span class="hl">be動詞の後ろに not</span>、疑問文は <span class="hl">be動詞を文の最初</span>に出すだけ。答えるときも be動詞で答えるよ。</p>
+    <div class="ex">例：This cake is not made in Japan. ／ Is this cake made in Japan? — Yes, it is. / No, it is not.</div>
+  </div>
+</section>
+
+<section class="block" id="perfect">
+  <h2><span class="no">02</span>現在完了</h2>
+  <p class="sec-lead">have ＋ 過去分詞。「今と昔をつなぐ」形だよ。3つの意味をおぼえよう。</p>
+  <div class="card">
+    <h3>現在完了の形 <span class="dmark">★だいじ</span></h3>
+    <div class="formula">have / has ＋ 過去分詞</div>
+    <p>主語が三人称単数（he・she・it）のときは <span class="hl">has</span>、それ以外は <span class="hl">have</span> を使うよ。</p>
+    <div class="ex">例：I have finished my homework. ／ She has finished her homework.</div>
+  </div>
+  <div class="card">
+    <h3>現在完了の3つの意味 <span class="dmark">★だいじ</span></h3>
+    <div class="ex"><b>① 継続</b>（ずっと〜している）：for 〜（期間）・since 〜（送から）<br><b>② 経験</b>（〜したことがある）：ever・never<br><b>③ 完了</b>（〜してしまった・ちょうど〜した）：just・already・yet</div>
+    <div class="ex">例：I have lived here for ten years.（継続） ／ Have you ever been to Kyoto?（経験） ／ I have just finished.（完了）</div>
+  </div>
+  <div class="card">
+    <h3>現在完了と過去形のちがい <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">過去形</span>は「過去のいつかの出来事」だけを表し、<span class="hl">現在完了</span>は「今とのつながり」を表すよ。</p>
+    <div class="ex">I lost my key.（過去：昔のできごと） ／ I have lost my key.（今もなくしている）</div>
+  </div>
+</section>
+
+<section class="block" id="rel">
+  <h2><span class="no">03</span>関係代名詞</h2>
+  <p class="sec-lead">名詞の後ろから説明を足す、文をつなぐおきた。who / which / that が出るよ。</p>
+  <div class="card">
+    <h3>who・which・that <span class="dmark">★だいじ</span></h3>
+    <p><span class="hl">who</span> は「人」、<span class="hl">which</span> は「ものごと」を受け、名詞の後ろから説明をはじめる。
+    <span class="hl">that</span> は人にもものにも使える優れもの。
+    どの使い方でも、2つの文を1つにつなぐよ。</p>
+    <div class="ex">例：I have a friend <b>who</b> lives in Chiba. （千葉に住んでいる友だちがいます）<br>This is a book <b>which</b> my father wrote. （これは私の父が書いた本です）</div>
+  </div>
+  <div class="card">
+    <h3>目的格の関係代名詞 <span class="dmark">★だいじ</span></h3>
+    <p>関係代名詞の後ろに<span class="hl">主語</span>が来るときは、<span class="hl">目的格</span>。who・which も使えるけど、ここでは which や that が良く出るよ。</p>
+    <div class="ex">例：This is the cake <b>which</b> my mother made. （これは母が作ったケーキです）</div>
+  </div>
+</section>
+
+<section class="block" id="part">
+  <h2><span class="no">04</span>分詞・間接疑問文</h2>
+  <p class="sec-lead">-ing 形と過去分詞が名詞を説明する形と、疑問文をお客さんに埋め込む形だよ。</p>
+  <div class="card">
+    <h3>現在分詞・過去分詞の形容詞用法 <span class="dmark">★だいじ</span></h3>
+    <p>動詞の <span class="hl">-ing 形</span>は「〜している」、<span class="hl">過去分詞</span>は「〜された」という意味で、名詞を説明するよ。</p>
+    <div class="ex">例：a running boy（走っている少年） ／ a broken window（割れた窓） ／ the language spoken in Japan（日本で話されている言語）</div>
+  </div>
+  <div class="card">
+    <h3>間接疑問文 <span class="dmark">★だいじ</span></h3>
+    <p>疑問文を文の中に埋め込むときは、<span class="hl">語順をもどす</span>（主語＋動詞の順）のが大事。
+    be動詞や do/does を先頭に出さないよ。</p>
+    <div class="ex">例：Do you know <b>where he lives</b>? （彼がどこに住んでいるか知っていますか）<br>I do not know <b>what this is</b>.</div>
+  </div>
+</section>
+
+<section class="block" id="quiz">
+  <h2><span class="no">05</span>クイズ</h2>
+  <p class="sec-lead">★だいじの公式を多めに出して、正解するほどレベルが上がっていくよ。</p>
+  <div class="qbox">
+    <div class="qmeta"><span id="lvText">レベル 1</span><span id="qnText">問題 1</span></div>
+    <p class="qtext" id="qtext">読み込み中…</p>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="nextbtn" id="nextbtn" type="button">つぎの問題へ</button>
+    <div class="stats" id="stats">正解 0 / 0</div>
+  </div>
+</section>
+
+</div>
+
+<footer>英語れんしゅう帳 ／ 中学3年</footer>
+
+<script>
+(function(){
+  var LV = {
+    1: [
+      {q:'【公式】受動態（受け身）の形は？', o:['be動詞 ＋ 過去分詞','have ＋ 過去分詞','be動詞 ＋ -ing形','do ＋ 原形'], a:0, imp:true, e:'受動態は be動詞＋過去分詞だよ。'},
+      {q:'【公式】現在完了の形は？', o:['have / has ＋ 過去分詞','be動詞 ＋ 過去分詞','have ＋ 原形','do ＋ 過去分詞'], a:0, imp:true, e:'現在完了は have（has）＋過去分詞。'},
+      {q:'関係代名詞で「人」を受けうるのは？', o:['who','which','that only','when'], a:0, imp:true, e:'who は「人」を受け取るよ（that も人に使える）。'},
+      {q:'関係代名詞で「ものごと」を受けるのはふつう？', o:['which','who','whose','whom'], a:0, imp:true, e:'which はものごとを受けるよ。'},
+      {q:'「〜された」という意味で名詞を説明するのは？', o:['過去分詞','現在分詞','動名詞','不定詞'], a:0, e:'過去分詞は「〜された」の意味で名詞を説明する。'}
+    ],
+    2: [
+      {q:'主語が she のときの現在完了の形は？', o:['has ＋ 過去分詞','have ＋ 過去分詞','is ＋ 過去分詞','does ＋ 過去分詞'], a:0, e:'三人称単数には has を使うよ。'},
+      {q:'「ずっと〜している」という意味の現在完了は？', o:['継続','経験','完了','未来'], a:0, imp:true, e:'継続は「ずっと〜している」。for・since と一緒に使う。'},
+      {q:'「〜したことがある」という意味の現在完了は？', o:['経験','継続','完了','否定'], a:0, imp:true, e:'経験は「〜したことがある」。ever・never と一緒に使う。'},
+      {q:'受動態で「〜によって」を表す語は？', o:['by','in','of','with'], a:0, e:'「〜によって」は by。'},
+      {q:'-ing 形が名詞を説明するときの意味は？', o:['〜している','〜された','〜するため','〜しながら'], a:0, e:'現在分詞（-ing 形）は「〜している」。'}
+    ],
+    3: [
+      {q:'「この窓は割られていました」を英語にすると？', o:['The window was broken.','The window is broken by.','The window broken was.','The window has break.'], a:0, e:'過去の受動態は was/were ＋ 過去分詞。'},
+      {q:'「私はここに10年間住んでいます」を表すには？', o:['for','since','because','until'], a:0, e:'継続で「期間」を表すのは for。'},
+      {q:'「彼に会ったことがありますか」で使う形は？', o:['Have you ever met him?','Have you met him now?'], a:0, imp:true, e:'経験では Have you ever 〜? を使うよ。'},
+      {q:'間接疑問文の語順で正しいのは？', o:['主語＋動詞の順にもどす','疑問文のまま','do を先頭に出す','be動詞を先頭に出す'], a:0, imp:true, e:'文の中に埋め込むときは、普通の語順にもどす。'},
+      {q:'「これは母が作ったケーキです」に使う関係代名詞は？', o:['which','who','whose','when'], a:0, e:'ものごとを受けるので which（または that）。'}
+    ],
+    4: [
+      {q:'「ちょうど〜したところ」で使う語は？', o:['just','ever','yet','since'], a:0, imp:true, e:'just は「ちょうど〜したところ」。'},
+      {q:'現在完了の否定文で、yet と一緒に使うのは？', o:['not','never','no','none'], a:0, e:'完了の否定は not ... yet の形。'},
+      {q:'「日本で話されている言語」を英語で表すと、使う分詞は？', o:['spoken','speaking','speak','speaks'], a:0, imp:true, e:'「話されている」は過去分詞 spoken。'},
+      {q:'関係代名詞 that が使えるのは？', o:['人にもものにも','人だけ','ものだけ','場所だけ'], a:0, imp:true, e:'that は人にもものにも使えるリスポンス形だよ。'},
+      {q:'「彼がどこに住んでいるか知っていますか」の正しい形は？', o:['Do you know where he lives?','Do you know where does he live?'], a:0, e:'間接疑問文では語順をもどす（he lives）。'}
+    ],
+    5: [
+      {q:'受動態の疑問文の作り方は？', o:['be動詞を文の最初に出す','do を文の最初に出す','not を入れる','過去分詞を先頭に出す'], a:0, imp:true, e:'受動態の疑問文も be動詞を先頭に出す。'},
+      {q:'現在完了の「継続」で「送から」を表す語は？', o:['since','for','during','ago'], a:0, imp:true, e:'since は「送から」（時点）、for は「〜の間」（期間）。'},
+      {q:'「私はこの本を読んだことがありません」に近い形は？', o:['I have never read this book.','I never read this book.','I have read this book.',"I don't have read this book."], a:0, e:'経験の否定は have never 〜。'},
+      {q:'現在分詞と過去分詞のちがいは？', o:['-ing は「〜している」、過去分詞は「〜された」','-ing は「〜された」、過去分詞は「〜している」','どちらも同じ意味','過去分詞は人だけに使う'], a:0, imp:true, e:'-ing は「〜している」、過去分詞は「〜された」。'},
+      {q:'「走っている少年」を英語で表すと？', o:['a running boy','a run boy','a ran boy','a runs boy'], a:0, e:'「走っている」は現在分詞 running。'}
+    ]
+  };
+  var lv = 1, queue = [], cur = null, total = 0, ok = 0, sinceReview = 0;
+  var reviewQ = [];
+  var qtextEl = document.getElementById('qtext');
+  var optsEl = document.getElementById('opts');
+  var fbEl = document.getElementById('fb');
+  var nextEl = document.getElementById('nextbtn');
+  var statsEl = document.getElementById('stats');
+  var lvEl = document.getElementById('lvText');
+  var qnEl = document.getElementById('qnText');
+
+  function refill(){
+    var pool = LV[lv].slice();
+    while(pool.length){ queue.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]); }
+  }
+  function pick(){
+    if(!queue.length) refill();
+    cur = queue.shift();
+    sinceReview++;
+    if(reviewQ.length && sinceReview >= 3){ cur = reviewQ.shift(); sinceReview = 0; }
+    render();
+  }
+  function render(){
+    lvEl.textContent = 'レベル ' + lv;
+    qnEl.textContent = '問題 ' + (total + 1);
+    qtextEl.innerHTML = (cur.imp ? '<span class="dmark">★ だいじ</span> ' : '') + cur.q;
+    optsEl.innerHTML = '';
+    cur.o.forEach(function(t, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = t;
+      b.addEventListener('click', function(){ answer(i, b); });
+      optsEl.appendChild(b);
+    });
+    fbEl.className = 'fb'; fbEl.innerHTML = '';
+    nextEl.className = 'nextbtn';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  function answer(i, btn){
+    var correct = (i === cur.a);
+    var buttons = optsEl.querySelectorAll('.opt');
+    buttons.forEach(function(b){ b.disabled = true; });
+    buttons[cur.a].classList.add('correct');
+    if(!correct) btn.classList.add('wrong');
+    fbEl.className = 'fb show ' + (correct ? 'ok' : 'ng');
+    fbEl.innerHTML = '<b>' + (correct ? 'せいかい！' : 'おしい！') + '</b> ' + cur.e;
+    total++;
+    if(correct){ ok++; lv = Math.min(5, lv + 1); }
+    else { reviewQ.push(cur); }
+    nextEl.className = 'nextbtn show';
+    statsEl.textContent = '正解 ' + ok + ' / ' + total;
+  }
+  nextEl.addEventListener('click', function(){ pick(); window.scrollTo({top: document.getElementById('quiz').offsetTop - 20, behavior:'smooth'}); });
+
+  refill();
+  pick();
+})();
+</script>
+</body>
+</html>
